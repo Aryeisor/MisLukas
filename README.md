@@ -104,16 +104,15 @@ Más contexto en [`docs/01-introduccion.md`](docs/01-introduccion.md) y [`docs/0
 
 | Pantalla | Imagen |
 | --- | --- |
-| Inicio de sesión | <!-- ![Inicio de sesión](docs/img/login.png) --> |
-| Inicio | <!-- ![Inicio](docs/img/home.png) --> |
-| Nuevo gasto | <!-- ![Nuevo gasto](docs/img/nuevo-gasto.png) --> |
-| Confirmar datos del recibo | <!-- ![Confirmar recibo](docs/img/confirmar-recibo.png) --> |
-| Presupuestos | <!-- ![Presupuestos](docs/img/presupuestos.png) --> |
-| Reportes | <!-- ![Reportes](docs/img/reportes.png) --> |
-| Simulador | <!-- ![Simulador](docs/img/simulador.png) --> |
-| Desbloqueo (huella/rostro/PIN) | <!-- ![Desbloqueo](docs/img/desbloqueo.png) --> |
+| Inicio de sesión | ![Inicio de sesión](docs/img/inicio%20de%20sesion.jpeg) |
+| Inicio | ![Inicio](docs/img/inicio.jpeg) |
+| Nuevo gasto | ![Nuevo gasto](docs/img/nuevo%20gasto.jpeg) |
+| Presupuestos | ![Presupuestos](docs/img/presupuesto.jpeg) |
+| Reportes | ![Reportes](docs/img/reportes.jpeg) |
+| Simulador | ![Simulador](docs/img/simulador.jpeg) |
+| Desbloqueo (huella/rostro/PIN) | ![Desbloqueo](<docs/img/desbloqueo(huella,pin,rostro).jpeg>) |
 
-Las imágenes todavía no existen en el repositorio (quedan comentadas para no mostrarse rotas). `docs/09-pruebas.md` §9.7 detalla las capturas pendientes del informe.
+Falta la captura de "Confirma los datos" del recibo; el resto están en `docs/img/`. `docs/09-pruebas.md` §9.7 detalla las demás capturas pendientes del informe.
 
 ## Arquitectura
 
