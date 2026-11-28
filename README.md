@@ -104,13 +104,13 @@ Más contexto en [`docs/01-introduccion.md`](docs/01-introduccion.md) y [`docs/0
 
 | Pantalla | Imagen |
 | --- | --- |
-| Inicio de sesión | ![Inicio de sesión](docs/img/inicio%20de%20sesion.jpeg) |
-| Inicio | ![Inicio](docs/img/inicio.jpeg) |
-| Nuevo gasto | ![Nuevo gasto](docs/img/nuevo%20gasto.jpeg) |
-| Presupuestos | ![Presupuestos](docs/img/presupuesto.jpeg) |
-| Reportes | ![Reportes](docs/img/reportes.jpeg) |
-| Simulador | ![Simulador](docs/img/simulador.jpeg) |
-| Desbloqueo (huella/rostro/PIN) | ![Desbloqueo](<docs/img/desbloqueo(huella,pin,rostro).jpeg>) |
+| Inicio de sesión | [Ver captura](docs/img/inicio%20de%20sesion.jpeg) |
+| Inicio | [Ver captura](docs/img/inicio.jpeg) |
+| Nuevo gasto | [Ver captura](docs/img/nuevo%20gasto.jpeg) |
+| Presupuestos | [Ver captura](docs/img/presupuesto.jpeg) |
+| Reportes | [Ver captura](docs/img/reportes.jpeg) |
+| Simulador | [Ver captura](docs/img/simulador.jpeg) |
+| Desbloqueo (huella/rostro/PIN) | [Ver captura](<docs/img/desbloqueo(huella,pin,rostro).jpeg>) |
 
 Falta la captura de "Confirma los datos" del recibo; el resto están en `docs/img/`. `docs/09-pruebas.md` §9.7 detalla las demás capturas pendientes del informe.
 
