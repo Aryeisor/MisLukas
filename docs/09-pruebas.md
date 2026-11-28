@@ -214,7 +214,29 @@ Pruebas automáticas del cambio de diseño (`test/features/auth/presentation/qui
 
 Fecha de las pruebas y observaciones: por completar.
 
-## 9.7 Capturas pendientes
+## 9.7 Perfil completo: nombre, contraseña y documentos legales
+
+Pruebas en celulares reales con `flutter run --dart-define-from-file=env/dev.json` y una cuenta de prueba. Para "Cambiar contraseña" conviene tener la misma cuenta abierta en un segundo dispositivo (otro celular o el emulador).
+
+Pruebas automáticas: `test/features/profile/presentation/edit_name_view_model_test.dart` y `change_password_view_model_test.dart` (válido, inválido, sin conexión, éxito; contraseña actual errónea, igual a la anterior, débil, no coinciden, sin conexión, y que se cierran las otras sesiones y esta se conserva), `profile_account_test.dart` (orden de los grupos, flujos de Nombre, Cambiar contraseña con y sin "Ingresar con huella, rostro o PIN", documentos legales y pantallas pequeñas), `legal/legal_document_screen_test.dart`, `test/features/profile/domain/legal/legal_markdown_test.dart` (parser y los dos archivos oficiales) y los enlaces del registro en `test/features/auth/presentation/login_screen_test.dart`.
+
+| Caso | Qué se verifica | moto g72 | Galaxy J4 |
+| --- | --- | --- | --- |
+| Perfil | Ya no aparece "Perfil completo en una próxima versión"; los grupos van en orden CUENTA, SEGURIDAD, PREFERENCIAS, PRIVACIDAD Y LEGAL; "Ingresar con huella, rostro o PIN" está en Seguridad. | por completar | por completar |
+| Cambiar el nombre | Nombre › escribir otro › Guardar: vuelve con "Nombre actualizado"; el Perfil, el saludo de Inicio y el de la pantalla de desbloqueo muestran el nombre nuevo sin cerrar sesión. En Supabase, `perfiles.nombre` y los metadatos del usuario tienen el nombre nuevo. | por completar | por completar |
+| Nombre sin cambios o vacío | "Guardar" queda deshabilitado. | por completar | por completar |
+| Nombre sin conexión | En modo avión, Guardar muestra "Necesitas conexión a internet para guardar el cambio." y conserva lo escrito; al volver la red, Guardar funciona. | por completar | por completar |
+| Cambiar la contraseña | Con la actual correcta y una nueva válida: "Contraseña actualizada", se sigue dentro en este celular y el segundo dispositivo pierde la sesión (al sincronizar o al reabrir pide iniciar sesión). El login con la contraseña nueva funciona y con la anterior no. | por completar | por completar |
+| Contraseña actual errónea | "La contraseña actual no es correcta." y el botón espera 1 s, luego 2 s, 4 s… | por completar | por completar |
+| Reglas de la nueva | Igual a la actual: "La nueva contraseña debe ser distinta de la actual."; débil o común: no se puede enviar; distintas: "Las contraseñas no coinciden.". | por completar | por completar |
+| Contraseña sin conexión | En modo avión: "Necesitas conexión a internet para cambiar la contraseña." y la contraseña no cambia. | por completar | por completar |
+| Con el bloqueo activo | Con "Ingresar con huella, rostro o PIN" activo, cambiar la contraseña no pide desbloquear; luego "Cerrar sesión" (conservar) e "Ingresar con huella, rostro o PIN" desde el login siguen funcionando. | por completar | por completar |
+| Documentos desde el Perfil | Política y Términos muestran la versión destacada y todo el texto, también en modo avión. | por completar | por completar |
+| Documentos desde el registro | En Registrarse, con el formulario lleno, "Términos" y "Política de tratamiento de datos personales" abren los documentos sin sesión; al volver, lo escrito sigue ahí. | por completar | por completar |
+
+Fecha de las pruebas y observaciones: por completar.
+
+## 9.8 Capturas pendientes
 
 Pantallas que hay que fotografiar en un celular real para el informe. Conviene usar una cuenta de prueba con datos de demostración y ninguna información personal.
 
@@ -239,7 +261,8 @@ Pantallas que hay que fotografiar en un celular real para el informe. Conviene u
 
 ### Perfil y cuenta (Fase 5C)
 
-- Perfil con el estado de la sincronización.
+- Perfil con el estado de la sincronización y los grupos Cuenta, Seguridad, Preferencias y Privacidad y legal.
+- Nombre, Cambiar contraseña (con la barra de fortaleza) y Política de datos con la versión.
 - Aviso de datos de otro usuario en el mismo celular.
 - Confirmación de cierre de sesión con pendientes sin enviar.
 - Eliminar cuenta.

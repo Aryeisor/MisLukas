@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mislukas/core/config/legal_documents.dart';
 import 'package:mislukas/core/router/app_routes.dart';
 import 'package:mislukas/core/router/auth_redirect.dart';
 
@@ -13,6 +14,12 @@ void main() {
       expect(redirect(AppRoutes.recoverPassword), isNull);
     });
 
+    test('los documentos legales se ven sin sesión (enlaces del registro)', () {
+      for (final document in LegalDocument.values) {
+        expect(redirect(AppRoutes.legalDocumentWith(document)), isNull);
+      }
+    });
+
     test('las rutas con información financiera van a /login', () {
       for (final location in [
         AppRoutes.home,
@@ -22,6 +29,8 @@ void main() {
         AppRoutes.newMovement,
         AppRoutes.editMovementWith('abc'),
         AppRoutes.welcome,
+        AppRoutes.editName,
+        AppRoutes.changePassword,
       ]) {
         expect(redirect(location), AppRoutes.login, reason: location);
       }

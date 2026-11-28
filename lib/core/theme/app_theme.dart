@@ -62,7 +62,11 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? AppColors.fieldDisabledBackground
+              : AppColors.surface,
+        ),
         contentPadding: const EdgeInsets.all(AppSpacing.lg),
         hintStyle: const TextStyle(
           fontFamily: _fontFamily,

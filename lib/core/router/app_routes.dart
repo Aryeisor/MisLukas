@@ -1,3 +1,5 @@
+import '../config/legal_documents.dart';
+
 /// Rutas de la aplicación (flujo de navegación, docs/05-diseno-ui.md §5.1).
 abstract final class AppRoutes {
   static const String login = '/login';
@@ -21,6 +23,26 @@ abstract final class AppRoutes {
   /// Activar el bloqueo con el bloqueo del celular (RF-46), a pantalla
   /// completa. Se abre desde Perfil.
   static const String appLock = '/profile/app-lock';
+
+  /// Editar el nombre (RF-44, pantalla 10a). Se abre desde Perfil.
+  static const String editName = '/profile/name';
+
+  /// Cambiar la contraseña (RF-45, pantalla 10b). Se abre desde Perfil.
+  static const String changePassword = '/profile/change-password';
+
+  /// Prefijo de los documentos legales: se pueden ver sin sesión.
+  static const String legalPrefix = '/profile/legal/';
+
+  /// Política de datos o Términos de uso (RF-49, pantalla 10c). Se abre
+  /// desde Perfil y desde el registro.
+  static const String legalDocument = '$legalPrefix:$documentParam';
+
+  /// Parámetro de [legalDocument] con el documento: politica o terminos.
+  static const String documentParam = 'document';
+
+  /// Ruta de [document].
+  static String legalDocumentWith(LegalDocument document) =>
+      '$legalPrefix${document.slug}';
 
   /// Presupuestos del mes (RF-52), a pantalla completa. Se abre desde Perfil.
   static const String budgets = '/profile/budgets';

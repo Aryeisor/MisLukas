@@ -173,9 +173,8 @@ void main() {
     );
     await openTab(tester, 'Perfil');
     expect(find.byType(ProfileScreen), findsOneWidget);
-    expect(find.text('Preferencias'), findsOneWidget);
 
-    final button = find.widgetWithText(AppSecondaryButton, 'Presupuestos');
+    final button = find.text('Presupuestos');
     await tester.scrollUntilVisible(
       button,
       200,

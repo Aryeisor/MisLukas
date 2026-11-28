@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/config/legal_documents.dart';
 import '../../../core/database/seed/demo_seed.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/sync/sync_controller.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/utils_providers.dart';
@@ -20,9 +22,9 @@ import 'profile_view_model.dart';
 import 'widgets/app_lock_settings_tile.dart';
 import 'widgets/notification_settings_tile.dart';
 
-/// Perfil provisional (pantalla 10). El perfil completo de docs/05 §5.2 llega
-/// en una próxima versión; por ahora tiene el estado de sincronización, el
-/// cierre de sesión y la eliminación de la cuenta.
+/// Perfil (pantalla 10, docs/05 §5.2): datos del usuario, estado de la
+/// sincronización y los grupos Cuenta, Seguridad, Preferencias y Privacidad y
+/// legal; al final, cerrar sesión y eliminar la cuenta.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -128,24 +130,45 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.lg),
             const SyncStatusBanner(),
-            const SizedBox(height: AppSpacing.lg),
-            const AppBanner(
-              variant: AppBannerVariant.info,
-              title: 'Perfil completo en una próxima versión',
+            const _GroupHeader('Cuenta'),
+            _LinkTile(
+              icon: Icons.person_outline,
+              title: 'Nombre',
+              value: state.fullName,
+              onTap: () => context.push(AppRoutes.editName),
             ),
-            const SizedBox(height: AppSpacing.xl),
-            // Grupo "Preferencias" de la especificación (docs/05 pantalla 10).
-            const AppSectionHeader(title: 'Preferencias'),
             const SizedBox(height: AppSpacing.sm),
-            AppSecondaryButton(
-              label: 'Presupuestos',
+            _LinkTile(
+              icon: Icons.lock_outline,
+              title: 'Cambiar contraseña',
+              onTap: () => context.push(AppRoutes.changePassword),
+            ),
+            const _GroupHeader('Seguridad'),
+            const AppLockSettingsTile(),
+            const _GroupHeader('Preferencias'),
+            _LinkTile(
               icon: Icons.account_balance_wallet_outlined,
-              onPressed: () => context.push(AppRoutes.budgets),
+              title: 'Presupuestos',
+              onTap: () => context.push(AppRoutes.budgets),
             ),
             const SizedBox(height: AppSpacing.sm),
             const NotificationSettingsTile(),
+            const _GroupHeader('Privacidad y legal'),
+            _LinkTile(
+              icon: Icons.privacy_tip_outlined,
+              title: 'Política de tratamiento de datos',
+              onTap: () => context.push(
+                AppRoutes.legalDocumentWith(LegalDocument.policy),
+              ),
+            ),
             const SizedBox(height: AppSpacing.sm),
-            const AppLockSettingsTile(),
+            _LinkTile(
+              icon: Icons.description_outlined,
+              title: 'Términos de uso',
+              onTap: () => context.push(
+                AppRoutes.legalDocumentWith(LegalDocument.terms),
+              ),
+            ),
             const SizedBox(height: AppSpacing.xl),
             AppSecondaryButton(
               label: state.isSigningOut ? 'Cerrando sesión…' : 'Cerrar sesión',
@@ -175,6 +198,92 @@ class ProfileScreen extends ConsumerWidget {
               onPressed: state.isSigningOut ? null : confirmDeleteAccount,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Título de un grupo del Perfil, en mayúsculas ("CUENTA").
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.sm),
+      child: Semantics(header: true, child: AppFieldLabel(title)),
+    );
+  }
+}
+
+/// Fila del Perfil que abre otra pantalla: ícono, título, valor opcional
+/// ("Camila Rodríguez") y flecha.
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.value,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? value;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final value = this.value;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: AppCard(
+          onTap: onTap,
+          // El título ocupa lo que sobra y el grupo valor + flecha va al
+          // final: la flecha queda en la misma columna en todas las filas.
+          child: LayoutBuilder(
+            builder: (context, constraints) => Row(
+              children: [
+                Icon(icon, color: AppColors.textSecondary),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: Text(title, style: textTheme.titleSmall)),
+                const SizedBox(width: AppSpacing.sm),
+                ConstrainedBox(
+                  // El valor nunca le quita al título más de la mitad.
+                  constraints: BoxConstraints(
+                    maxWidth: constraints.maxWidth / 2,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (value != null && value.isNotEmpty) ...[
+                        Flexible(
+                          child: Text(
+                            value,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                      ],
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthUser;
 
+import '../../../core/config/legal_documents.dart';
 import '../../../core/utils/validators.dart';
 import '../domain/auth_failure.dart';
 import '../domain/entities/auth_user.dart';
@@ -14,10 +15,6 @@ class SupabaseAuthRepository implements AuthRepository {
   SupabaseAuthRepository(this._auth);
 
   final GoTrueClient _auth;
-
-  /// Versión de la política de tratamiento de datos que acepta el usuario al
-  /// registrarse (docs/08 §8.9.1). La tabla perfiles la registrará en 5B.
-  static const String privacyPolicyVersion = '1';
 
   /// Clave del nombre en los metadatos del usuario (docs/06 §6.7.2).
   static const String nameMetadataKey = 'nombre';
@@ -113,6 +110,21 @@ class SupabaseAuthRepository implements AuthRepository {
   Future<void> updatePassword({required String newPassword}) async {
     await _guard(() => _auth.updateUser(UserAttributes(password: newPassword)));
     await _signOut(SignOutScope.global);
+  }
+
+  /// Primero cierra las otras sesiones y después cambia la contraseña: si la
+  /// red falla en cualquier paso, la contraseña actual sigue sirviendo y el
+  /// usuario puede repetir todo. Al revés, un fallo después del cambio dejaría
+  /// las otras sesiones abiertas y el reintento fallaría con la contraseña
+  /// "actual", que ya no lo es.
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await reauthenticate(password: currentPassword);
+    await _guard(() => _auth.signOut(scope: SignOutScope.others));
+    await _guard(() => _auth.updateUser(UserAttributes(password: newPassword)));
   }
 
   @override

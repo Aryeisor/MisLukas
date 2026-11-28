@@ -41,6 +41,15 @@ abstract interface class AuthRepository {
   /// incluido este (RF-10).
   Future<void> updatePassword({required String newPassword});
 
+  /// Cambia la contraseña desde el Perfil (RF-45): verifica [currentPassword],
+  /// cierra la sesión en los demás dispositivos y guarda [newPassword]. La
+  /// sesión de este dispositivo se conserva. Con la contraseña actual errónea
+  /// lanza [AuthFailure.invalidCredentials] sin cambiar nada.
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  });
+
   /// Vuelve a verificar la contraseña del usuario con sesión, antes de una
   /// acción delicada como eliminar la cuenta (docs/08 §8.9.4). Renueva la
   /// sesión: el servidor sabe que la contraseña se verificó hace poco.

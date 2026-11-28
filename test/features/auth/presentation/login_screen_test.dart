@@ -1,10 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mislukas/core/config/legal_documents.dart';
 import 'package:mislukas/core/widgets/widgets.dart';
 import 'package:mislukas/features/auth/domain/auth_failure.dart';
 import 'package:mislukas/features/auth/presentation/auth_messages.dart';
 import 'package:mislukas/features/auth/presentation/login_screen.dart';
 import 'package:mislukas/features/auth/presentation/verify_email_screen.dart';
+import 'package:mislukas/features/profile/presentation/legal/legal_document_screen.dart';
 
 import '../../../helpers/fake_auth_repository.dart';
 import '../../../helpers/pump_screen.dart';
@@ -240,6 +243,60 @@ void main() {
       // El correo no se muestra en pantalla.
       expect(find.textContaining('camila@ejemplo.com'), findsNothing);
     });
+
+    /// Toca el enlace [text] del texto de la casilla de aceptación.
+    void tapConsentLink(WidgetTester tester, String text) {
+      var tapped = false;
+      for (final rich in tester.widgetList<RichText>(
+        find.descendant(
+          of: find.byType(AppCheckboxTile),
+          matching: find.byType(RichText),
+        ),
+      )) {
+        rich.text.visitChildren((span) {
+          if (span is TextSpan && span.text == text) {
+            (span.recognizer! as TapGestureRecognizer).onTap!();
+            tapped = true;
+            return false;
+          }
+          return true;
+        });
+      }
+      expect(tapped, isTrue, reason: 'No se encontró el enlace "$text"');
+    }
+
+    for (final (link, document) in [
+      ('Términos', LegalDocument.terms),
+      ('Política de tratamiento de datos personales', LegalDocument.policy),
+    ]) {
+      testWidgets('"$link" abre ${document.title} sin sesión y al volver '
+          'conserva el formulario', (tester) async {
+        await pumpApp(tester);
+        await tester.tap(find.text('Registrarse'));
+        await tester.pumpAndSettle();
+        await fillRegisterForm(tester);
+        await acceptTerms(tester);
+        expect(canCreate(tester), isTrue);
+
+        tapConsentLink(tester, link);
+        await tester.pumpAndSettle();
+        final screen = find.byType(LegalDocumentScreen);
+        expect(screen, findsOneWidget);
+        expect(tester.widget<LegalDocumentScreen>(screen).document, document);
+        expect(find.text(document.title), findsOneWidget);
+        expect(
+          find.textContaining('Versión 1 · vigente desde'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byTooltip('Volver'));
+        await tester.pumpAndSettle();
+        expect(find.byType(LoginScreen), findsOneWidget);
+        expect(find.text('Camila'), findsOneWidget);
+        expect(find.text('camila@ejemplo.com'), findsOneWidget);
+        expect(canCreate(tester), isTrue);
+      });
+    }
 
     testWidgets('un error del servidor se muestra en un banner', (tester) async {
       final auth = FakeAuthRepository()..failNext(AuthFailure.network);
