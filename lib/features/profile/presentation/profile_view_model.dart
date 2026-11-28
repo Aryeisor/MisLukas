@@ -4,7 +4,7 @@ import '../../auth/data/auth_providers.dart';
 import '../../auth/domain/auth_failure.dart';
 import '../../auth/presentation/account_session_controller.dart';
 
-/// Estado inmutable del Perfil provisional.
+/// Estado inmutable del Perfil.
 class ProfileState {
   const ProfileState({
     required this.fullName,
@@ -53,9 +53,8 @@ class ProfileState {
 final profileViewModelProvider =
     NotifierProvider<ProfileViewModel, ProfileState>(ProfileViewModel.new);
 
-/// ViewModel del Perfil provisional: datos del usuario con sesión y cierre de
-/// sesión. El perfil completo (cuenta, seguridad y preferencias) llega en una
-/// próxima versión.
+/// ViewModel del Perfil: datos del usuario con sesión (se actualizan al
+/// cambiar el nombre) y cierre de sesión.
 class ProfileViewModel extends Notifier<ProfileState> {
   @override
   ProfileState build() {

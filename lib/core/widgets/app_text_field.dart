@@ -9,6 +9,9 @@ import 'app_field_label.dart';
 /// [errorText] se muestra debajo en rojo. Con [isPassword] oculta lo escrito
 /// y agrega un botón de ojo para mostrarlo. [trailing] se ubica a la derecha
 /// de la etiqueta, por ejemplo un enlace "¿Olvidaste tu contraseña?".
+/// Con [enabled] en false se ve atenuado, no recibe el foco y el lector de
+/// pantalla lo anuncia como no editable. [suffixIcon] es decorativo (por
+/// ejemplo, el candado de un campo que no se puede cambiar).
 class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
@@ -25,6 +28,7 @@ class AppTextField extends StatefulWidget {
     this.maxLength,
     this.autofillHints,
     this.onSubmitted,
+    this.suffixIcon,
   });
 
   final String label;
@@ -42,6 +46,7 @@ class AppTextField extends StatefulWidget {
   final int? maxLength;
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onSubmitted;
+  final IconData? suffixIcon;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -95,7 +100,7 @@ class _AppTextFieldState extends State<AppTextField> {
           },
         ),
         const SizedBox(height: AppSpacing.sm),
-        TextField(
+        _lockedSemantics(TextField(
           controller: widget.controller,
           onChanged: widget.onChanged,
           onSubmitted: widget.onSubmitted,
@@ -109,7 +114,11 @@ class _AppTextFieldState extends State<AppTextField> {
           obscureText: obscure,
           enableSuggestions: !widget.isPassword,
           autocorrect: !widget.isPassword,
-          style: textTheme.bodyMedium,
+          style: widget.enabled
+              ? textTheme.bodyMedium
+              : textTheme.bodyMedium?.copyWith(
+                  color: AppColors.fieldDisabledText,
+                ),
           decoration: InputDecoration(
             hintText: widget.hint,
             errorText: widget.errorText,
@@ -125,10 +134,32 @@ class _AppTextFieldState extends State<AppTextField> {
                       color: AppColors.textSecondary,
                     ),
                   )
-                : null,
+                : widget.suffixIcon == null
+                ? null
+                : ExcludeSemantics(
+                    child: Icon(
+                      widget.suffixIcon,
+                      size: AppSizes.iconMd,
+                      color: AppColors.fieldDisabledText,
+                    ),
+                  ),
           ),
-        ),
+        )),
       ],
+    );
+  }
+
+  // Deshabilitado, se lee como "Correo electrónico, camila@…, no editable".
+  Widget _lockedSemantics(Widget field) {
+    if (widget.enabled) return field;
+    return Semantics(
+      container: true,
+      label: widget.label,
+      value: widget.controller?.text,
+      hint: 'No editable',
+      readOnly: true,
+      excludeSemantics: true,
+      child: field,
     );
   }
 }

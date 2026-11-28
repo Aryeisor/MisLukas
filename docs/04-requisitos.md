@@ -56,6 +56,7 @@ Tabla descriptiva de cada funcionalidad de cada pantalla con su respectiva histo
 | Reportes y comparación mensual            | Reportes                        | HU-09                      |
 | Simulador de ahorro                       | Simulador                       | HU-10                      |
 | Funcionamiento offline                    | Transversal a todas             | HU-07                      |
+| Cuenta, seguridad y privacidad            | Perfil, Nombre, Cambiar contraseña, Política y Términos | HU-03, HU-04, HU-07 |
 
 ## 4.2 Funcionalidades Futuras
 
@@ -151,12 +152,12 @@ Los requisitos funcionales describen lo que el sistema debe hacer. Se agrupan po
 
 | ID    | Descripción                                                                                                                                              | Prioridad | HU    |
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----- |
-| RF-44 | El sistema debe permitir consultar y editar el nombre del usuario.                                                                                       | Should    | —     |
-| RF-45 | El sistema debe permitir cambiar la contraseña, solicitando la contraseña actual.                                                                        | Must      | HU-03 |
+| RF-44 | El sistema debe permitir consultar y editar el nombre del usuario, con las mismas validaciones del registro. Guardar requiere conexión: actualiza el perfil en el servidor y la sesión, sin cerrarla. | Should    | —     |
+| RF-45 | El sistema debe permitir cambiar la contraseña, solicitando la contraseña actual y aplicando las reglas de contraseña del registro. Al cambiarla, cierra la sesión en los demás dispositivos y la conserva en este. Requiere conexión. | Must      | HU-03 |
 | RF-46 | El sistema debe permitir activar y desactivar el ajuste "Ingresar con huella, rostro o PIN", que controla el bloqueo al reabrir la app y el ingreso desde el inicio de sesión. Activarlo desde el perfil pide la contraseña de la cuenta y el bloqueo del celular; desactivarlo, el bloqueo del celular. | Should    | HU-04 |
 | RF-47 | El sistema debe mostrar el estado de sincronización y la cantidad de cambios pendientes.                                                                 | Should    | HU-07 |
-| RF-48 | El sistema debe permitir eliminar la cuenta desde la aplicación, previa confirmación, borrando los datos del usuario en el dispositivo y en el servidor. | Must      | —     |
-| RF-49 | El sistema debe permitir consultar la política de tratamiento de datos y los términos de uso.                                                            | Must      | —     |
+| RF-48 | El sistema debe permitir eliminar la cuenta desde la aplicación (Perfil, al final y en rojo), previa confirmación y verificando de nuevo la contraseña, borrando los datos del usuario en el dispositivo y en el servidor. | Must      | —     |
+| RF-49 | El sistema debe permitir consultar la política de tratamiento de datos y los términos de uso desde el Perfil y desde el registro, con o sin sesión y sin conexión, mostrando su versión y fecha de vigencia. | Must      | —     |
 
 4.3.7 Requerimientos funcionales de la bienvenida
 

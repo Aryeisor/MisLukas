@@ -15,6 +15,10 @@ abstract final class AppColors {
   // Gris claro para contenedores secundarios: selector de pestañas,
   // cajas de ícono sin seleccionar e indicador sin conexión.
   static const Color surfaceMuted = Color(0xFFF1F5F9);
+  // Campo de texto que no se puede editar (correo en Nombre, pantalla 10a).
+  // El texto sobre ese fondo tiene un contraste de 4,6:1 (AA).
+  static const Color fieldDisabledBackground = surfaceMuted;
+  static const Color fieldDisabledText = textSecondary;
 
   // Texto
   static const Color textPrimary = Color(0xFF111827);

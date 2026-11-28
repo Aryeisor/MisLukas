@@ -86,6 +86,8 @@ flutter:
 
   assets:
     - assets/images/
+    # Textos legales oficiales (RF-49): una sola fuente, se leen sin conexión.
+    - docs/legal/
 
   fonts:
     - family: DMSans

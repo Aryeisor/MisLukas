@@ -27,6 +27,9 @@ class FakeAuthRepository implements AuthRepository {
   /// Métodos llamados, en orden.
   final List<String> calls = [];
 
+  /// Veces que se cerraron las sesiones de los demás dispositivos.
+  int otherSessionsSignOuts = 0;
+
   /// Se llama al empezar cada método, antes de responder.
   void Function(String method)? onCall;
 
@@ -107,6 +110,22 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> updatePassword({required String newPassword}) =>
       _call('updatePassword', () => _setCurrent(null));
+
+  /// Como el real: la sesión de este dispositivo se conserva y se cierran
+  /// las demás.
+  @override
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) => _call('changePassword', () {
+    if (_current == null) {
+      throw const AuthFailureException(AuthFailure.unknown);
+    }
+    otherSessionsSignOuts++;
+    // gotrue emite signedIn (verificar la actual) y userUpdated con el mismo
+    // usuario: no debe cambiar nada.
+    _setCurrent(_current);
+  });
 
   @override
   Future<void> reauthenticate({required String password}) =>

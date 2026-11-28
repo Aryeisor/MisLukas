@@ -72,9 +72,10 @@ void main() {
     await pumpScreen(tester, const ProfileScreen(), database: db);
 
     expect(find.text('CR'), findsOneWidget);
-    expect(find.text('Camila Rodríguez'), findsOneWidget);
+    // En la cabecera y en la fila "Nombre".
+    expect(find.text('Camila Rodríguez'), findsNWidgets(2));
     expect(find.text('camila@ejemplo.com'), findsOneWidget);
-    expect(find.text('Perfil completo en una próxima versión'), findsOneWidget);
+    expect(find.text('Perfil completo en una próxima versión'), findsNothing);
     await tester.scrollUntilVisible(
       find.widgetWithText(AppSecondaryButton, 'Cerrar sesión'),
       200,
@@ -203,7 +204,7 @@ void main() {
         await tester.pumpAndSettle();
         await openTab(tester, 'Perfil');
 
-        expect(find.text('Andrés Gómez'), findsOneWidget);
+        expect(find.text('Andrés Gómez'), findsWidgets);
         expect(find.textContaining('Datos sincronizados'), findsNothing);
         final state = containerOf(tester).read(syncControllerProvider);
         expect(state.lastSyncedAt, isNull);

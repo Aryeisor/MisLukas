@@ -321,25 +321,41 @@ _Figura 5.10. Captura de la parte inferior del simulador._
 
 **Decisiones de diseño.** El simulador parte del ahorro real del usuario y no de una cifra que él mismo invente, lo que hace que la proyección sea creíble y personal. Los cálculos se actualizan en tiempo real al mover cualquier control, porque la intención es que el usuario explore y descubra por sí mismo el efecto de sus decisiones. Mostrar las cifras completas y no abreviadas (como "16,7M") evita malentendidos y hace más tangible el resultado. La sugerencia de ahorrar \$50.000 más plantea un cambio pequeño y alcanzable, y el aviso final deja claro que se trata de una estimación, no de una recomendación de inversión.
 
-**Pantalla 10. Perfil _(por diseñar)_**
+**Pantalla 10. Perfil**
 
 **Objetivo.** Concentrar la configuración de la cuenta, la seguridad y la privacidad.
 
-**Especificación.**
+**Especificación** (boceto en `docs/img/Perfil_Boceto.png`), de arriba abajo:
 
-- **Cabecera** con un avatar con las iniciales del usuario, su nombre, su correo y un botón para editar.
+- Título "Perfil".
+- **Cabecera** con un avatar con las iniciales del usuario, su nombre y su correo. El nombre se edita desde el grupo Cuenta, no desde la cabecera.
 - **Tarjeta de estado de sincronización**, por ejemplo "Datos sincronizados hace 5 min" o "Sin conexión, 3 cambios pendientes".
-- **Grupos de opciones:**
-  - Cuenta: datos personales y cambio de contraseña.
-  - Seguridad: "Ingresar con huella, rostro o PIN" (bloqueo al reabrir la app e ingreso desde el inicio de sesión) y sesiones activas. En el MVP el interruptor está en Preferencias.
-  - Preferencias: alertas de presupuesto y categorías. En el MVP tiene el botón "Presupuestos", que abre la pantalla 13.
-  - Privacidad: política de tratamiento de datos y términos.
+- **Grupos de opciones**, cada uno con su título en mayúsculas:
+  - CUENTA: "Nombre" (muestra el nombre actual y abre la pantalla 10a) y "Cambiar contraseña" (pantalla 10b).
+  - SEGURIDAD: "Ingresar con huella, rostro o PIN" (bloqueo al reabrir la app e ingreso desde el inicio de sesión).
+  - PREFERENCIAS: "Presupuestos", que abre la pantalla 13, y "Notificaciones de presupuesto".
+  - PRIVACIDAD Y LEGAL: "Política de tratamiento de datos" y "Términos de uso" (pantalla 10c).
 - **Botón "Cerrar sesión".** Pide confirmar en un diálogo:
   - Con "Ingresar con huella, rostro o PIN" activo: "Podrás volver a entrar con tu huella, rostro o PIN. Tus datos se quedan guardados y cifrados en este celular." con "Cerrar sesión", "Cerrar sesión y borrar los datos de este celular" (en rojo, pensado para celulares compartidos) y "Cancelar".
   - Con el ajuste apagado: "Para volver a entrar necesitarás tu correo y tu contraseña. Tus datos se borrarán de este celular." y una sola acción, el borrado total.
+- En modo desarrollo, las herramientas de desarrollo.
 - **Enlace "Eliminar mi cuenta"** en rojo, que abre un diálogo de confirmación explicando que la acción es permanente.
 
+La versión de la app al pie ("MisLukas 1.0.0") del boceto no se muestra en el MVP: requiere un paquete que no está en el stack.
+
 **Decisiones de diseño.** La eliminación de cuenta se ubica al final y en rojo para que sea fácil de encontrar cuando se busca, pero difícil de activar por error. Además de ser una buena práctica, es un requisito de las tiendas de aplicaciones.
+
+**Pantalla 10a. Nombre**
+
+Botón Volver, título "Nombre" y el texto "Así te saludamos en MisLukas. Tu correo no se puede cambiar.". Campo **NOMBRE** con el valor actual (máximo 60 caracteres, las reglas del registro) y campo **CORREO ELECTRÓNICO** deshabilitado. "Guardar" está deshabilitado mientras el nombre no cambie o no sea válido. Guardar requiere conexión; sin ella se muestra "Necesitas conexión a internet para guardar el cambio." y lo escrito se conserva. Al guardar, vuelve al Perfil con "Nombre actualizado" y el nombre nuevo se ve en toda la app (Perfil, Inicio y la pantalla de desbloqueo) sin cerrar sesión.
+
+**Pantalla 10b. Cambiar contraseña**
+
+Botón Volver, título "Cambiar contraseña" y tres campos con ojo: **CONTRASEÑA ACTUAL**, **CONTRASEÑA NUEVA** (con la barra de fortaleza y la lista de requisitos del registro) y **REPETIR CONTRASEÑA NUEVA**. Debajo: "Al cambiarla, cerramos tu sesión en los demás dispositivos. En este celular seguirás dentro.". Mensajes: "La contraseña actual no es correcta." (con la misma espera creciente del inicio de sesión), "La nueva contraseña debe ser distinta de la actual.", "Las contraseñas no coinciden." y, sin conexión, "Necesitas conexión a internet para cambiar la contraseña.". Al terminar, vuelve al Perfil con "Contraseña actualizada".
+
+**Pantalla 10c. Política de datos y Términos de uso**
+
+Una sola pantalla para los dos documentos, con botón Volver, el título ("Política de datos" o "Términos de uso"), la versión y vigencia destacada ("Versión 1 · vigente desde el 30 de noviembre de 2026") y el texto oficial desplazable. El texto viene de `docs/legal/` incluido en la app, así que se lee sin conexión. Se abre desde el Perfil y desde los enlaces del registro, también sin sesión; al volver al registro, el formulario conserva lo escrito.
 
 **C. Bienvenida**
 

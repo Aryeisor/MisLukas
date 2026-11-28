@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/legal_documents.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/validators.dart';
@@ -28,7 +29,9 @@ class RegisterForm extends ConsumerWidget {
     });
 
     final failure = state.failure;
-    void comingSoon() => AppSnackbar.info(context, 'Disponible próximamente');
+    // push y no go: al volver, el formulario conserva lo escrito.
+    void open(LegalDocument document) =>
+        context.push(AppRoutes.legalDocumentWith(document));
 
     return AutofillGroup(
       child: Column(
@@ -92,11 +95,14 @@ class RegisterForm extends ConsumerWidget {
             onChanged: viewModel.setAcceptedTerms,
             segments: [
               const AppTextSegment('Acepto los '),
-              AppTextSegment('Términos', onTap: comingSoon),
+              AppTextSegment(
+                'Términos',
+                onTap: () => open(LegalDocument.terms),
+              ),
               const AppTextSegment(' y la '),
               AppTextSegment(
                 'Política de tratamiento de datos personales',
-                onTap: comingSoon,
+                onTap: () => open(LegalDocument.policy),
               ),
               const AppTextSegment(' (Ley 1581 de 2012)'),
             ],

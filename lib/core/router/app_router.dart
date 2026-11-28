@@ -20,10 +20,14 @@ import '../../features/movements/presentation/receipt/receipt_capture.dart';
 import '../../features/movements/presentation/receipt/receipt_capture_screen.dart';
 import '../../features/onboarding/presentation/welcome_screen.dart';
 import '../../features/profile/presentation/app_lock/enable_app_lock_screen.dart';
+import '../../features/profile/presentation/change_password_screen.dart';
 import '../../features/profile/presentation/delete_account_screen.dart';
+import '../../features/profile/presentation/edit_name_screen.dart';
+import '../../features/profile/presentation/legal/legal_document_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/reports/presentation/reports_screen.dart';
 import '../../features/simulator/presentation/simulator_screen.dart';
+import '../config/legal_documents.dart';
 import '../widgets/dev/component_gallery_screen.dart';
 import 'app_routes.dart';
 import 'auth_redirect.dart';
@@ -180,6 +184,31 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.appLock,
         builder: (context, state) => const EnableAppLockScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.editName,
+        builder: (context, state) => const EditNameScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.changePassword,
+        builder: (context, state) => const ChangePasswordScreen(),
+      ),
+      // Pública: se abre con push desde el registro, sin sesión. Un documento
+      // desconocido vuelve al Perfil (o al login, sin sesión).
+      GoRoute(
+        path: AppRoutes.legalDocument,
+        redirect: (context, state) =>
+            LegalDocument.fromSlug(
+                  state.pathParameters[AppRoutes.documentParam],
+                ) ==
+                null
+            ? AppRoutes.profile
+            : null,
+        builder: (context, state) => LegalDocumentScreen(
+          document: LegalDocument.fromSlug(
+            state.pathParameters[AppRoutes.documentParam],
+          )!,
+        ),
       ),
       GoRoute(
         path: AppRoutes.budgets,
