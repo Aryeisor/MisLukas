@@ -396,4 +396,4 @@ El historial de commits (`git log --oneline -30`) muestra una rama por fase del 
 - El respaldo de fotos de recibos en Supabase Storage y la eliminación de solo la foto de un recibo quedan pendientes (`docs/08-seguridad.md` §8.9.3).
 - El correo que confirma la eliminación de la cuenta queda pendiente de un proveedor SMTP propio.
 - La app funciona con una sola cuenta/billetera por usuario; no hay manejo de varias cuentas, saldo inicial ni saldo acumulado entre meses (ver "Fuera del MVP").
-- Varias evidencias de pruebas manuales y mediciones en `docs/09-pruebas.md` están marcadas "por completar".
+- Algunos datos de detalle en `docs/09-pruebas.md` (versiones de Android, fechas, algunas mediciones y datos de los recibos probados) figuran como "No registrado".
