@@ -53,6 +53,12 @@ Más contexto en [`docs/01-introduccion.md`](docs/01-introduccion.md) y [`docs/0
 - Eliminación de cuenta desde la app, con reautenticación con contraseña.
 - Bienvenida guiada para usuarios nuevos: registrar los primeros ingresos y, opcionalmente, los primeros presupuestos.
 
+#### Perfil y apariencia
+
+- Cambio de nombre y de contraseña (al cambiarla se cierran las sesiones de los demás dispositivos).
+- Política de tratamiento de datos y términos de uso, disponibles sin sesión y sin conexión, desde el Perfil y el registro.
+- Modo claro y oscuro: automático según el celular, o fijo desde Inicio y Perfil › Apariencia.
+
 #### Movimientos
 
 - Registro de gastos por foto del recibo (cámara propia o galería), con lectura automática del total, el comercio y la categoría sugerida mediante `google_mlkit_text_recognition`.
@@ -102,17 +108,59 @@ Más contexto en [`docs/01-introduccion.md`](docs/01-introduccion.md) y [`docs/0
 
 ## Capturas de pantalla
 
-| Pantalla | Imagen |
-| --- | --- |
-| Inicio de sesión | [Ver captura](docs/img/inicio%20de%20sesion.jpeg) |
-| Inicio | [Ver captura](docs/img/inicio.jpeg) |
-| Nuevo gasto | [Ver captura](docs/img/nuevo%20gasto.jpeg) |
-| Presupuestos | [Ver captura](docs/img/presupuesto.jpeg) |
-| Reportes | [Ver captura](docs/img/reportes.jpeg) |
-| Simulador | [Ver captura](docs/img/simulador.jpeg) |
-| Desbloqueo (huella/rostro/PIN) | [Ver captura](<docs/img/desbloqueo(huella,pin,rostro).jpeg>) |
+Capturas tomadas en un celular Android. Cada sección se puede desplegar.
 
-Falta la captura de "Confirma los datos" del recibo; el resto están en `docs/img/`. `docs/09-pruebas.md` §9.7 detalla las demás capturas pendientes del informe.
+<details open>
+<summary><b>Acceso</b></summary>
+
+| Pantalla | Modo claro | Modo oscuro |
+| --- | :---: | :---: |
+| Inicio de sesión | <img src="docs/img/inicio%20de%20sesion.jpeg" alt="Inicio de sesión, modo claro" width="250"> | <img src="docs/img/inicio%20de%20sesion_modo%20oscuro.jpeg" alt="Inicio de sesión, modo oscuro" width="250"> |
+
+Diálogo del sistema para desbloquear la app (foto del celular):
+
+<img src="docs/img/desbloqueo(huella,pin,rostro).jpeg" alt="Desbloqueo con huella, rostro o PIN" width="250">
+
+</details>
+
+<details open>
+<summary><b>Uso diario</b></summary>
+
+| Pantalla | Modo claro | Modo oscuro |
+| --- | :---: | :---: |
+| Inicio | <img src="docs/img/inicio.jpeg" alt="Inicio, modo claro" width="250"> | <img src="docs/img/Inicio_modo_oscuro.jpeg" alt="Inicio, modo oscuro" width="250"> |
+| Nuevo movimiento | <img src="docs/img/nuevo%20gasto.jpeg" alt="Nuevo movimiento, modo claro" width="250"> | <img src="docs/img/nuevo%20gasto_modo%20oscuro.jpeg" alt="Nuevo movimiento, modo oscuro" width="250"> |
+| Presupuestos | <img src="docs/img/presupuesto_modo%20claro.jpeg" alt="Presupuestos, modo claro" width="250"> | <img src="docs/img/presupuesto_modo%20oscuro.jpeg" alt="Presupuestos, modo oscuro" width="250"> |
+| Reportes | <img src="docs/img/reportes.jpeg" alt="Reportes, modo claro" width="250"> | <img src="docs/img/reporte_modo%20oscuro.jpeg" alt="Reportes, modo oscuro" width="250"> |
+| Simulador | <img src="docs/img/simulador.jpeg" alt="Simulador, modo claro" width="250"> | <img src="docs/img/simulador_modo%20oscuro.jpeg" alt="Simulador, modo oscuro" width="250"> |
+
+</details>
+
+<details>
+<summary><b>Perfil y cuenta</b></summary>
+
+| Pantalla | Modo claro | Modo oscuro |
+| --- | :---: | :---: |
+| Perfil: cuenta y seguridad | <img src="docs/img/perfil%201_modo%20claro.jpeg" alt="Perfil: cuenta y seguridad, modo claro" width="250"> | <img src="docs/img/perfil%201_modo%20oscuro.jpeg" alt="Perfil: cuenta y seguridad, modo oscuro" width="250"> |
+| Perfil: preferencias, apariencia y legal | <img src="docs/img/perfil%202_modo%20claro.jpeg" alt="Perfil: preferencias, apariencia y legal, modo claro" width="250"> | <img src="docs/img/perfil%202_modo%20oscuro.jpeg" alt="Perfil: preferencias, apariencia y legal, modo oscuro" width="250"> |
+| Cambiar nombre | <img src="docs/img/cambio%20nombre_modo%20claro.jpeg" alt="Cambiar nombre, modo claro" width="250"> | <img src="docs/img/cambio%20nombre_modo%20oscuro.jpeg" alt="Cambiar nombre, modo oscuro" width="250"> |
+| Cambiar contraseña | <img src="docs/img/cambio%20contrase%C3%B1a_modo%20claro.jpeg" alt="Cambiar contraseña, modo claro" width="250"> | <img src="docs/img/cambio%20de%20contrase%C3%B1a_modo%20oscuro.jpeg" alt="Cambiar contraseña, modo oscuro" width="250"> |
+| Cerrar sesión | <img src="docs/img/cerrar%20sesion_modo%20claro.jpeg" alt="Cerrar sesión, modo claro" width="250"> | <img src="docs/img/cerrar%20sesion_modo%20oscuro.jpeg" alt="Cerrar sesión, modo oscuro" width="250"> |
+| Eliminar cuenta | <img src="docs/img/eliminar%20cuenta_modo%20claro.jpeg" alt="Eliminar cuenta, modo claro" width="250"> | <img src="docs/img/eliminar%20cuenta_modo%20oscuro.jpeg" alt="Eliminar cuenta, modo oscuro" width="250"> |
+
+</details>
+
+<details>
+<summary><b>Documentos legales</b></summary>
+
+| Pantalla | Modo claro | Modo oscuro |
+| --- | :---: | :---: |
+| Política de tratamiento de datos | <img src="docs/img/politica%20de%20datos_modo%20claro.jpeg" alt="Política de tratamiento de datos, modo claro" width="250"> | <img src="docs/img/politica%20de%20datos_modo%20oscuro.jpeg" alt="Política de tratamiento de datos, modo oscuro" width="250"> |
+| Términos de uso | <img src="docs/img/terminos%20de%20uso_modo%20claro.jpeg" alt="Términos de uso, modo claro" width="250"> | <img src="docs/img/terminos%20de%20uso_modo%20oscuro.jpeg" alt="Términos de uso, modo oscuro" width="250"> |
+
+</details>
+
+Faltan, entre otras, las capturas de registro, recuperación de contraseña, bienvenida, cámara y "Confirma los datos", historial y notificaciones; la lista completa está en [`docs/09-pruebas.md`](docs/09-pruebas.md) §9.8.
 
 ## Arquitectura
 
@@ -167,7 +215,7 @@ lib/
 ├── main.dart, app.dart
 ├── core/
 │   ├── config/         # Variables de entorno
-│   ├── theme/          # AppColors, AppSpacing, AppRadius, AppTheme
+│   ├── theme/          # AppPalette (claro y oscuro), AppSpacing, AppRadius, AppTheme, ThemeModeController
 │   ├── widgets/        # Componentes reutilizables (galería en /dev/components)
 │   ├── router/         # Rutas de go_router, redirect de sesión
 │   ├── utils/          # CurrencyFormatter, validaciones, fechas
@@ -306,7 +354,7 @@ Scripts SQL versionados en `supabase/migrations/`, ejecutados a mano en el SQL E
 | 8 | `008_recibos_indice_por_usuario.sql` | Cambia la unicidad de recibos a (usuario_id, movimiento_id) |
 | 9 | `009_sincronizacion_y_cuenta.sql` | Última escritura gana en el servidor, política de delete en Storage y `eliminar_mi_cuenta()` |
 
-Se ejecutan una sola vez, en orden, cada una envuelta en `begin`/`commit` y repetible. La verificación completa con `supabase/verify.sql` crea tres usuarios temporales, prueba RLS, permisos y aislamiento entre usuarios, y revierte todo al final. Guía completa en [`supabase/README.md`](supabase/README.md).
+Se ejecutan una sola vez, en orden, cada una envuelta en `begin`/`commit` y repetible. La verificación completa con `supabase/verify.sql` crea tres usuarios temporales, prueba RLS, permisos y aislamiento entre usuarios, y revierte todo al final. El archivo [`supabase/MisLukas_script_bd.sql`](supabase/MisLukas_script_bd.sql) reúne las 9 migraciones en un solo script. Guía completa en [`supabase/README.md`](supabase/README.md).
 
 ## Pruebas
 
@@ -315,7 +363,7 @@ flutter analyze
 flutter test --concurrency=1
 ```
 
-Las pruebas están en `test/`, con la misma estructura de `lib/`, y cubren el dominio (casos de uso, simulador, presupuestos y alertas), la base local con Drift, la sincronización contra un servidor falso, el parser de recibos y las pantallas (estados, textos y pruebas de widget). Última ejecución registrada en [`docs/09-pruebas.md`](docs/09-pruebas.md) §9.2: 2026-10-18, Flutter 3.47.5, **665 pruebas pasando** y `flutter analyze` sin errores ni advertencias. `--concurrency=1` evita que el equipo se quede sin memoria en paralelo; el resultado es el mismo, solo tarda más.
+Las pruebas están en `test/`, con la misma estructura de `lib/`, y cubren el dominio (casos de uso, simulador, presupuestos y alertas), la base local con Drift, la sincronización contra un servidor falso, el parser de recibos y las pantallas (estados, textos y pruebas de widget). Última ejecución registrada en [`docs/09-pruebas.md`](docs/09-pruebas.md) §9.2: 2026-11-28, Flutter 3.47.5, **855 pruebas pasando**. `--concurrency=1` evita que el equipo se quede sin memoria en paralelo; el resultado es el mismo, solo tarda más.
 
 ## Compilar un APK de prueba
 
@@ -341,9 +389,11 @@ Documentación técnica completa en `docs/`, fuente de verdad del proyecto:
 | [`08-seguridad.md`](docs/08-seguridad.md) | Autenticación, RLS, inyección SQL, protección local, Ley 1581 |
 | [`09-pruebas.md`](docs/09-pruebas.md) | Evidencias: verify.sql, pruebas automáticas, pruebas manuales, mediciones |
 
+Los textos legales que muestra la app están en [`docs/legal/`](docs/legal/): [política de tratamiento de datos](docs/legal/MisLukas_Politica_v1.md) y [términos de uso](docs/legal/MisLukas_Terminos_v1.md).
+
 ## Flujo de trabajo del equipo
 
-El historial de commits (`git log --oneline -30`) muestra una rama por fase del desarrollo (`fase-1-base`, `fase-2-componentes`, `fase-3-pantallas`, `fase-4-datos`, `fase-5-supabase`, `fase-6-dispositivo`), integrada a `main` mediante un *pull request* revisado en GitHub (`Merge pull request #N from Aryeisor/<rama>`). Los mensajes de commit siguen un patrón `tipo(alcance): descripción` (por ejemplo `feat(fase-6b): alertas de presupuesto con notificaciones y senal real de conexion`) o `Fase N: descripción` en las fases más tempranas, siempre en minúsculas y en español.
+El historial de commits (`git log --oneline -30`) muestra una rama por fase del desarrollo (`fase-1-base`, `fase-2-componentes`, `fase-3-pantallas`, `fase-4-datos`, `fase-5-supabase`, `fase-6-dispositivo`, `fase-7-perfil` y el modo oscuro de `fase-8-modo-oscuro`), integrada a `main` mediante un *pull request* revisado en GitHub (`Merge pull request #N from Aryeisor/<rama>`). Los mensajes de commit siguen un patrón `tipo(alcance): descripción` (por ejemplo `feat(fase-6b): alertas de presupuesto con notificaciones y senal real de conexion`) o `Fase N: descripción` en las fases más tempranas, siempre en minúsculas y en español.
 
 ## Equipo y contexto académico
 
@@ -356,7 +406,7 @@ El historial de commits (`git log --oneline -30`) muestra una rama por fase del 
 
 - Fase actual de desarrollo: **6** (funciones del dispositivo), según `CLAUDE.md`.
 - **iOS**: la app compila desde el mismo código, pero queda pendiente compilarla y probarla en un Mac (no hay evidencia de pruebas en iOS en `docs/09-pruebas.md`).
-- Pantallas de perfil y preferencias cubren lo del MVP; una pantalla de perfil más completa queda para la siguiente iteración.
+- Modo oscuro: la pantalla de arranque nativa de Android sigue el modo del celular, no la preferencia elegida en la app.
 - El respaldo de fotos de recibos en Supabase Storage y la eliminación de solo la foto de un recibo quedan pendientes (`docs/08-seguridad.md` §8.9.3).
 - El correo que confirma la eliminación de la cuenta queda pendiente de un proveedor SMTP propio.
 - La app funciona con una sola cuenta/billetera por usuario; no hay manejo de varias cuentas, saldo inicial ni saldo acumulado entre meses (ver "Fuera del MVP").
