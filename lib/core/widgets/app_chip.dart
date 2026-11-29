@@ -25,14 +25,16 @@ class AppChip extends StatelessWidget {
       showCheckmark: false,
       // Área táctil mínima de 48 dp aunque el chip se vea más pequeño.
       materialTapTargetSize: MaterialTapTargetSize.padded,
-      backgroundColor: AppColors.surface,
-      selectedColor: AppColors.primaryLight,
+      backgroundColor: context.palette.surface,
+      selectedColor: context.palette.primaryLight,
       labelStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-        color: selected ? AppColors.primary : AppColors.textPrimary,
+        color: selected ? context.palette.primary : context.palette.textPrimary,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
       ),
       side: BorderSide(
-        color: selected ? AppColors.primary : AppColors.border,
+        color: selected
+            ? context.palette.primary
+            : context.palette.controlBorder,
         width: selected ? AppSizes.borderWidthSelected : AppSizes.borderWidth,
       ),
       shape: RoundedRectangleBorder(

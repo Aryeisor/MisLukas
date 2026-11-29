@@ -21,13 +21,13 @@ class AppOfflineIndicator extends StatelessWidget {
           horizontal: AppSpacing.lg,
           vertical: AppSpacing.sm,
         ),
-        color: AppColors.surfaceMuted,
+        color: context.palette.surfaceMuted,
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.cloud_off_outlined,
               size: AppSizes.iconSm,
-              color: AppColors.textSecondary,
+              color: context.palette.textSecondary,
             ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(

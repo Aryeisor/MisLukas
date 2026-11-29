@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 'Controla tus lukas en un solo lugar',
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ),
               const SizedBox(height: AppSpacing.xl),

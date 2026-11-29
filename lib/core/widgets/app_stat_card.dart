@@ -28,16 +28,22 @@ class AppStatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final accent = highlighted ? AppColors.success : AppColors.textSecondary;
+    final accent = highlighted
+        ? context.palette.successText
+        : context.palette.textSecondary;
 
     return MergeSemantics(
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: highlighted ? AppColors.successLight : AppColors.surface,
+          color: highlighted
+              ? context.palette.successLight
+              : context.palette.surface,
           borderRadius: BorderRadius.circular(AppRadius.md),
           border: Border.all(
-            color: highlighted ? AppColors.successBorder : AppColors.border,
+            color: highlighted
+                ? context.palette.successBorder
+                : context.palette.border,
           ),
         ),
         child: Column(
@@ -69,7 +75,7 @@ class AppStatCard extends StatelessWidget {
               Text(
                 highlight!,
                 style: textTheme.bodySmall?.copyWith(
-                  color: AppColors.success,
+                  color: context.palette.successText,
                   fontWeight: FontWeight.w600,
                 ),
               ),

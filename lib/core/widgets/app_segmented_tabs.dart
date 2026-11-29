@@ -24,7 +24,7 @@ class AppSegmentedTabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.xs),
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: context.palette.surfaceMuted,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
@@ -37,7 +37,7 @@ class AppSegmentedTabs extends StatelessWidget {
                 inMutuallyExclusiveGroup: true,
                 child: Material(
                   color: i == selectedIndex
-                      ? AppColors.surface
+                      ? context.palette.selectedSegment
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(AppRadius.sm),
                   child: InkWell(
@@ -56,8 +56,8 @@ class AppSegmentedTabs extends StatelessWidget {
                                 ? FontWeight.w600
                                 : FontWeight.w500,
                             color: i == selectedIndex
-                                ? AppColors.textPrimary
-                                : AppColors.textSecondary,
+                                ? context.palette.textPrimary
+                                : context.palette.textSecondary,
                           ),
                         ),
                       ),

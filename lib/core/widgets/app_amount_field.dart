@@ -67,12 +67,11 @@ class _AppAmountFieldState extends State<AppAmountField> {
             _ThousandsSeparatorFormatter(),
           ],
           style: amountStyle,
-          onChanged: (text) => widget.onChanged?.call(
-            CurrencyFormatter.parse(text),
-          ),
+          onChanged: (text) =>
+              widget.onChanged?.call(CurrencyFormatter.parse(text)),
           decoration: InputDecoration(
             hintText: '0',
-            hintStyle: amountStyle?.copyWith(color: AppColors.disabled),
+            hintStyle: amountStyle?.copyWith(color: context.palette.disabled),
             errorText: widget.errorText,
             // prefixIcon se ve siempre; prefixText solo con foco o con texto.
             prefixIcon: Padding(
@@ -80,11 +79,7 @@ class _AppAmountFieldState extends State<AppAmountField> {
                 left: AppSpacing.lg,
                 right: AppSpacing.sm,
               ),
-              child: Text(
-                '\$',
-                style: amountStyle,
-                semanticsLabel: 'pesos',
-              ),
+              child: Text('\$', style: amountStyle, semanticsLabel: 'pesos'),
             ),
             prefixIconConstraints: const BoxConstraints(),
           ),

@@ -23,7 +23,7 @@ void main() {
 
     expect(find.text('Éxito'), findsOneWidget);
     expect(find.text('Mercado · Hoy'), findsOneWidget);
-    expect(colorOf(tester, '-\$87.400'), AppColors.textPrimary);
+    expect(colorOf(tester, '-\$87.400'), AppPalette.light.textPrimary);
   });
 
   testWidgets('ingreso: signo más y color de éxito', (tester) async {
@@ -37,7 +37,7 @@ void main() {
       ),
     );
 
-    expect(colorOf(tester, '+\$3.800.000'), AppColors.success);
+    expect(colorOf(tester, '+\$3.800.000'), AppPalette.light.success);
   });
 
   testWidgets('muestra el indicador de pendiente de sincronizar', (

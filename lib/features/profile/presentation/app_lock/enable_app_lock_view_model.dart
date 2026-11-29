@@ -23,9 +23,7 @@ enum EnableAppLockError {
   network('Necesitas conexión a internet para verificar tu contraseña.'),
   rateLimited('Demasiados intentos. Espera unos minutos e intenta de nuevo.'),
   unknown('No pudimos verificar tu contraseña. Intenta de nuevo más tarde.'),
-  canceled(
-    'No se activó. Toca Activar para intentarlo de nuevo.',
-  ),
+  canceled('No se activó. Toca Activar para intentarlo de nuevo.'),
   lockedOut(
     'Tu celular pausó el desbloqueo por varios intentos fallidos. Espera un '
     'momento e inténtalo de nuevo.',

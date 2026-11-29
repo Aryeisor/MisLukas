@@ -10,9 +10,7 @@ import 'database_key_store.dart';
 
 /// Sesión de Supabase Auth (tokens de acceso y de renovación).
 class SecureSessionStorage extends LocalStorage {
-  const SecureSessionStorage([
-    this._storage = DatabaseKeyStore.defaultStorage,
-  ]);
+  const SecureSessionStorage([this._storage = DatabaseKeyStore.defaultStorage]);
 
   /// Nombre de la entrada en el almacenamiento seguro.
   static const String storageKey = 'mislukas.auth_session';

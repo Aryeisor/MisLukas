@@ -31,14 +31,14 @@ class AppPrimaryButton extends StatelessWidget {
           onPressed: null,
           // Conserva el color oscuro mientras carga.
           style: FilledButton.styleFrom(
-            disabledBackgroundColor: AppColors.action,
-            disabledForegroundColor: AppColors.surface,
+            disabledBackgroundColor: context.palette.action,
+            disabledForegroundColor: context.palette.onAction,
           ),
-          child: const SizedBox.square(
+          child: SizedBox.square(
             dimension: AppSizes.iconMd,
             child: CircularProgressIndicator(
               strokeWidth: AppSizes.progressStroke,
-              color: AppColors.surface,
+              color: context.palette.onAction,
             ),
           ),
         ),

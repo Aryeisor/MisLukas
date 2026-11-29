@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/category_style.dart';
 
@@ -18,10 +19,14 @@ class CategoryIcon extends StatelessWidget {
         width: AppSizes.iconBox,
         height: AppSizes.iconBox,
         decoration: BoxDecoration(
-          color: kind.backgroundColor,
+          color: kind.backgroundColor(context.palette),
           borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
-        child: Icon(kind.icon, size: AppSizes.iconMd, color: kind.color),
+        child: Icon(
+          kind.icon,
+          size: AppSizes.iconMd,
+          color: kind.color(context.palette),
+        ),
       ),
     );
   }

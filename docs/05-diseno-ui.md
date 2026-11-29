@@ -169,7 +169,7 @@ _Figura 5.4. Captura de la pantalla de inicio_
 
 **Elementos.**
 
-- **Encabezado** con el mes actual, el saludo "Hola, Camila" y un botón de notificaciones.
+- **Encabezado** con el mes actual, el saludo "Hola, Camila" y el botón de modo (luna en modo claro, sol en modo oscuro; "Cambiar a modo oscuro/claro"). Reemplaza a la campana de notificaciones del boceto, que no tenía acción: las alertas llegan como notificaciones del sistema (docs/07 §7.4). La primera vez que se toca cambia el modo y pregunta "¿Usar el modo X solo en esta sesión o como predeterminado?" ("Solo esta sesión" / "Siempre"); con la preferencia guardada solo alterna.
 - **Tarjeta principal** en azul con el texto "Disponible este mes" y el monto \$1.874.320 en tamaño grande. Debajo, los dos valores que lo componen: ingresos por \$4.250.000 con una flecha hacia arriba y gastos por \$2.375.680 con una flecha hacia abajo.
 - **Alerta de presupuesto** en amarillo con un ícono de advertencia: "Presupuesto de mercado al 78%. Te quedan \$253.000 para fin de mes".
 - **Sección "Últimos movimientos"** con el enlace "Ver todos". Cada movimiento se muestra en una tarjeta con el ícono de su categoría sobre un fondo de color, el nombre del comercio o concepto, la categoría y la fecha en gris, y el monto a la derecha: negro con signo menos para los gastos y verde con signo más para los ingresos.
@@ -333,7 +333,7 @@ _Figura 5.10. Captura de la parte inferior del simulador._
 - **Grupos de opciones**, cada uno con su título en mayúsculas:
   - CUENTA: "Nombre" (muestra el nombre actual y abre la pantalla 10a) y "Cambiar contraseña" (pantalla 10b).
   - SEGURIDAD: "Ingresar con huella, rostro o PIN" (bloqueo al reabrir la app e ingreso desde el inicio de sesión).
-  - PREFERENCIAS: "Presupuestos", que abre la pantalla 13, y "Notificaciones de presupuesto".
+  - PREFERENCIAS: "Presupuestos", que abre la pantalla 13, "Notificaciones de presupuesto" y "Apariencia" (Automático, Claro u Oscuro; siempre guarda).
   - PRIVACIDAD Y LEGAL: "Política de tratamiento de datos" y "Términos de uso" (pantalla 10c).
 - **Botón "Cerrar sesión".** Pide confirmar en un diálogo:
   - Con "Ingresar con huella, rostro o PIN" activo: "Podrás volver a entrar con tu huella, rostro o PIN. Tus datos se quedan guardados y cifrados en este celular." con "Cerrar sesión", "Cerrar sesión y borrar los datos de este celular" (en rojo, pensado para celulares compartidos) y "Cancelar".
@@ -500,6 +500,39 @@ Se usan íconos de línea con un grosor uniforme y esquinas redondeadas, acordes
 | Banner                       | Franja con ícono, título y texto, en variantes de alerta (amarillo), éxito (verde) y error (rojo).                                 | Alerta de presupuesto, recibo leído, errores de inicio de sesión. |
 | Selector de pestañas         | Dos opciones en un contenedor gris; la activa con fondo blanco.                                                                    | Inicio de sesión / Registro, Gasto / Ingreso.                     |
 | Barra de navegación inferior | Cuatro pestañas con ícono y etiqueta; la activa en azul.                                                                           | Inicio, Reportes, Simulador, Perfil.                              |
+
+5.4.6 Modo oscuro
+
+La app tiene modo claro y oscuro. Por defecto sigue el modo del celular ("Automático"); el usuario lo cambia con el botón de Inicio o en Perfil › Preferencias › Apariencia. La preferencia se guarda en el almacenamiento seguro del dispositivo, se lee antes de abrir la app (el login ya sale en el modo elegido) y no se borra con "Cerrar sesión y borrar los datos de este celular": es del dispositivo, no de los datos.
+
+Los colores son tokens por brillo (`AppPalette`, una `ThemeExtension` con `light` y `dark`) que los widgets leen con `context.palette`; ningún widget usa colores sueltos. La paleta clara es la de 5.4.1, sin cambios.
+
+| **Token**                         | **Claro**             | **Oscuro**            | **Uso**                                                      |
+| --------------------------------- | --------------------- | --------------------- | ------------------------------------------------------------ |
+| background                        | #F8FAFC               | #0B1220               | Fondo de las pantallas.                                      |
+| surface                           | #FFFFFF               | #151E2E               | Tarjetas, campos, barra inferior, diálogos.                  |
+| surfaceMuted                      | #F1F5F9               | #1E293B               | Selector de pestañas, sin conexión, campo bloqueado.         |
+| selectedSegment                   | #FFFFFF               | #334155               | Opción activa del selector de pestañas.                      |
+| border                            | #E5E7EB               | #2B3A52               | Borde de tarjetas y divisores (decorativo).                  |
+| controlBorder                     | #E5E7EB               | #64748B               | Borde de campos, botones con borde, chips y casillas.        |
+| textPrimary / textSecondary       | #111827 / #6B7280     | #F1F5F9 / #94A3B8     | Texto principal y secundario.                                |
+| primary / primaryLight            | #2563EB / #EFF6FF     | #60A5FA / #162447     | Enlaces, selección, pestaña activa / fondo de lo seleccionado. |
+| action / onAction                 | #111827 / #FFFFFF     | #F1F5F9 / #0B1220     | Botón principal y su texto.                                  |
+| disabled / onDisabled             | #D1D5DB / #FFFFFF     | #64748B / #0B1220     | Botón deshabilitado, serie gris de las barras.               |
+| brandFill / onBrandFill           | #2563EB / #FFFFFF     | #2563EB / #FFFFFF     | Tarjeta de saldo y "Área detectada": iguales en los dos modos. |
+| success · fondo · texto · borde   | #16A34A · #DCFCE7 · #16A34A · #BBF7D0 | #4ADE80 · #0F2A1C · #86EFAC · #166534 | Ingresos, banners de éxito. |
+| error · fondo · texto · borde     | #DC2626 · #FEE2E2 · #DC2626 · #FECACA | #F87171 · #3B1519 · #FCA5A5 · #7F1D1D | Errores, gastos que suben. |
+| warning · fondo · texto · borde   | #F59E0B · #FEF9C3 · #854D0E · #FDE68A | #FBBF24 · #2A2008 · #FCD34D · #854D0E | Alertas de presupuesto.    |
+| info · fondo · texto · borde      | — · #EFF6FF · #2563EB · #BFDBFE       | — · #162447 · #93C5FD · #1E3A8A       | Banner informativo.        |
+| snackSuccess / snackError / snackInfo | #16A34A / #DC2626 / #111827 | #166534 / #B91C1C / #2B3A52 | Fondo de los avisos breves (texto blanco). |
+| camera / onCamera                 | #111827 / #FFFFFF     | #111827 / #FFFFFF     | Visor de la cámara y vista previa del recibo (siempre oscuros). |
+| Categorías                        | Mercado #2563EB, Transporte #F59E0B, Ocio #8B5CF6, Servicios #0D9488, Restaurantes #DB2777, Otros #F87171, Ingreso #16A34A | Mercado #60A5FA, Transporte #FBBF24, Ocio #A78BFA, Servicios #2DD4BF, Restaurantes #F472B6, Otros #F87171, Ingreso #4ADE80 | Íconos, dona y comparación. |
+
+El fondo pastel de cada categoría es su color mezclado con `surface`: al 12% en claro y al 18% en oscuro.
+
+**Contraste (WCAG 2.2 AA).** En oscuro, todo texto llega a 4,5:1 y los bordes de controles a 3:1 (lo comprueba `test/core/theme/app_palette_contrast_test.dart`). Ajustes sobre la paleta aprobada: `controlBorder` #64748B (con #2B3A52 los campos daban 1,5:1), `disabled` #64748B, `selectedSegment` #334155 y los fondos de los avisos breves, para que el texto blanco llegue a 4,5:1.
+
+**Barras del sistema y arranque.** Los íconos de las barras de estado y navegación toman el brillo del tema (`SystemUiOverlayStyle`). En Android, el arranque con el celular en modo oscuro usa el fondo #0B1220 (`values-night/styles.xml`), sin parpadeo blanco.
 
 ## 5.5 Principios de diseño móvil aplicados
 

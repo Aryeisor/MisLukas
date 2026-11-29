@@ -51,8 +51,7 @@ class ChangePasswordState {
   bool get showStrength => newPassword.isNotEmpty;
 
   /// Error bajo la contraseña actual.
-  String? get currentPasswordError =>
-      failure == AuthFailure.invalidCredentials
+  String? get currentPasswordError => failure == AuthFailure.invalidCredentials
       ? wrongCurrentPasswordMessage
       : null;
 

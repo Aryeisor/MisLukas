@@ -139,7 +139,7 @@ class _AppCodeFieldState extends State<AppCodeField> {
           const SizedBox(height: AppSpacing.sm),
           Text(
             widget.errorText!,
-            style: textTheme.bodySmall?.copyWith(color: AppColors.error),
+            style: textTheme.bodySmall?.copyWith(color: context.palette.error),
           ),
         ],
       ],
@@ -163,16 +163,16 @@ class _CodeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderColor = hasError
-        ? AppColors.error
+        ? context.palette.error
         : isActive
-        ? AppColors.primary
-        : AppColors.border;
+        ? context.palette.primary
+        : context.palette.controlBorder;
 
     return Container(
       height: AppSizes.codeBoxHeight,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: enabled ? AppColors.surface : AppColors.surfaceMuted,
+        color: enabled ? context.palette.surface : context.palette.surfaceMuted,
         borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(
           color: borderColor,

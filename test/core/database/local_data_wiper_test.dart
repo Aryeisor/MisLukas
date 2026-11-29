@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mislukas/core/database/app_database.dart';
@@ -12,6 +13,7 @@ import 'package:mislukas/core/security/app_lock_store.dart';
 import 'package:mislukas/core/security/database_key_store.dart';
 import 'package:mislukas/core/security/device_session_store.dart';
 import 'package:mislukas/core/security/receipt_key_store.dart';
+import 'package:mislukas/core/theme/theme_mode_controller.dart';
 import 'package:mislukas/features/budgets/data/drift_budget_alert_log.dart';
 import 'package:mislukas/features/budgets/domain/entities/budget_alert.dart';
 import 'package:mislukas/features/budgets/domain/entities/default_categories.dart';
@@ -42,6 +44,7 @@ void main() {
       await sessionStore.writeOwner('usuario-1');
       await sessionStore.writeParkedUser('usuario-1');
       await const SecureAppLockStore(storage).writeEnabled(true);
+      await const SecureThemeModeStore(storage).write(ThemeMode.dark);
 
       for (final name in FileLocalDataWiper.databaseFiles) {
         await File(p.join(directory.path, name)).writeAsString('datos');
@@ -81,6 +84,8 @@ void main() {
       // La preferencia acompaña a los datos: quien entre después no la
       // hereda (docs/08 §8.8.4).
       expect(await const SecureAppLockStore(storage).readEnabled(), isFalse);
+      // La apariencia es del dispositivo: no se borra con los datos.
+      expect(await const SecureThemeModeStore(storage).read(), ThemeMode.dark);
       // La próxima base y las próximas imágenes usan claves nuevas.
       expect(await keyStore.getOrCreateKey(), isNot(firstKey));
       expect(await receiptKeyStore.getOrCreateKey(), isNot(firstReceiptKey));

@@ -31,9 +31,11 @@ class AppSecondaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = destructive
         ? OutlinedButton.styleFrom(
-            foregroundColor: AppColors.error,
+            foregroundColor: context.palette.error,
             side: BorderSide(
-              color: onPressed == null ? AppColors.border : AppColors.error,
+              color: onPressed == null
+                  ? context.palette.border
+                  : context.palette.error,
             ),
           )
         : null;

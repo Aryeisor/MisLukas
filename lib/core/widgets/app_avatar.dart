@@ -22,8 +22,8 @@ class AppAvatar extends StatelessWidget {
         width: size,
         height: size,
         alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: AppColors.primaryLight,
+        decoration: BoxDecoration(
+          color: context.palette.primaryLight,
           shape: BoxShape.circle,
         ),
         child: Padding(
@@ -32,9 +32,8 @@ class AppAvatar extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               initials,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: AppColors.primary,
-              ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(color: context.palette.primary),
             ),
           ),
         ),

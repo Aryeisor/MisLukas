@@ -64,8 +64,8 @@ class ReceiptPreview extends StatelessWidget {
     } else {
       content = Semantics(
         label: 'Cargando la foto del recibo',
-        child: const Center(
-          child: CircularProgressIndicator(color: AppColors.surface),
+        child: Center(
+          child: CircularProgressIndicator(color: context.palette.onCamera),
         ),
       );
     }
@@ -74,7 +74,7 @@ class ReceiptPreview extends StatelessWidget {
       height: AppSizes.receiptPreviewHeight,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: AppColors.action,
+        color: context.palette.camera,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: content,
@@ -103,13 +103,13 @@ class _UnavailableMessage extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: AppSizes.iconXl, color: AppColors.surface),
+          Icon(icon, size: AppSizes.iconXl, color: context.palette.onCamera),
           const SizedBox(height: AppSpacing.sm),
           Text(
             message,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: AppColors.surface),
+                ?.copyWith(color: context.palette.onCamera),
           ),
         ],
       ),
@@ -289,7 +289,7 @@ class _HighlightedImageState extends State<_HighlightedImage> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.sm),
               border: Border.all(
-                color: AppColors.primary,
+                color: context.palette.brandFill,
                 width: AppSizes.borderWidthSelected,
               ),
             ),
@@ -319,23 +319,23 @@ class _DetectedLabel extends StatelessWidget {
         horizontal: AppSpacing.sm,
         vertical: AppSpacing.xs / 2,
       ),
-      decoration: const ShapeDecoration(
-        color: AppColors.primary,
+      decoration: ShapeDecoration(
+        color: context.palette.brandFill,
         shape: StadiumBorder(),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
+          Icon(
             Icons.circle,
             size: AppSizes.iconXs / 2,
-            color: AppColors.surface,
+            color: context.palette.onCamera,
           ),
           const SizedBox(width: AppSpacing.xs),
           Text(
             'Área detectada',
             style: Theme.of(context).textTheme.labelSmall
-                ?.copyWith(color: AppColors.surface, letterSpacing: 0),
+                ?.copyWith(color: context.palette.onCamera, letterSpacing: 0),
           ),
         ],
       ),

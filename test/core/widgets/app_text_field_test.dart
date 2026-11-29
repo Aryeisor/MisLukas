@@ -19,9 +19,7 @@ void main() {
     expect(find.text('Ingresa un correo válido'), findsOneWidget);
   });
 
-  testWidgets('el ojo alterna la visibilidad de la contraseña', (
-    tester,
-  ) async {
+  testWidgets('el ojo alterna la visibilidad de la contraseña', (tester) async {
     await pumpThemed(
       tester,
       const AppTextField(label: 'Contraseña', isPassword: true),
@@ -80,9 +78,7 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // La etiqueta ocupa su ancho natural: no se partió en varias líneas.
-    final label = tester.renderObject<RenderParagraph>(
-      find.text('CONTRASEÑA'),
-    );
+    final label = tester.renderObject<RenderParagraph>(find.text('CONTRASEÑA'));
     expect(
       label.size.width,
       moreOrLessEquals(label.getMaxIntrinsicWidth(double.infinity)),

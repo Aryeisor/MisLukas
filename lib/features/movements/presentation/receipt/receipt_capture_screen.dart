@@ -280,7 +280,7 @@ class _ReviewView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.action,
+      backgroundColor: context.palette.camera,
       body: SafeArea(
         child: Column(
           children: [
@@ -303,7 +303,7 @@ class _ReviewView extends StatelessWidget {
               ),
             ),
             Container(
-              color: AppColors.surface,
+              color: context.palette.onCamera,
               padding: const EdgeInsets.all(AppSpacing.screenPadding),
               child: Column(
                 children: [
@@ -452,7 +452,7 @@ class _ReceiptCameraViewState extends State<_ReceiptCameraView>
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: AppColors.action,
+      backgroundColor: context.palette.camera,
       body: SafeArea(
         child: Column(
           children: [
@@ -466,7 +466,7 @@ class _ReceiptCameraViewState extends State<_ReceiptCameraView>
                       child: Text(
                         'Foto del recibo',
                         style: textTheme.titleMedium?.copyWith(
-                          color: AppColors.surface,
+                          color: context.palette.onCamera,
                         ),
                       ),
                     ),
@@ -485,7 +485,11 @@ class _ReceiptCameraViewState extends State<_ReceiptCameraView>
                       fit: StackFit.expand,
                       children: [
                         Center(child: CameraPreview(controller)),
-                        const CustomPaint(painter: _FramePainter()),
+                        CustomPaint(
+                          painter: _FramePainter(
+                            color: context.palette.onCamera,
+                          ),
+                        ),
                         Positioned(
                           left: AppSpacing.lg,
                           right: AppSpacing.lg,
@@ -494,14 +498,14 @@ class _ReceiptCameraViewState extends State<_ReceiptCameraView>
                         ),
                       ],
                     )
-                  : const Center(
+                  : Center(
                       child: CircularProgressIndicator(
-                        color: AppColors.surface,
+                        color: context.palette.onCamera,
                       ),
                     ),
             ),
             Container(
-              color: AppColors.surface,
+              color: context.palette.onCamera,
               padding: const EdgeInsets.all(AppSpacing.screenPadding),
               child: Row(
                 children: [
@@ -550,16 +554,17 @@ class ReceiptFrameHint extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: Theme.of(
-        context,
-      ).textTheme.bodyMedium?.copyWith(color: AppColors.surface),
+      style: Theme.of(context).textTheme.bodyMedium
+          ?.copyWith(color: context.palette.onCamera),
     );
   }
 }
 
 /// Marco de encuadre: cuatro esquinas resaltadas.
 class _FramePainter extends CustomPainter {
-  const _FramePainter();
+  const _FramePainter({required this.color});
+
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -571,7 +576,7 @@ class _FramePainter extends CustomPainter {
     );
     if (frame.width <= 0 || frame.height <= 0) return;
     final paint = Paint()
-      ..color = AppColors.surface
+      ..color = color
       ..strokeWidth = AppSizes.receiptFrameStroke
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -593,5 +598,5 @@ class _FramePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FramePainter oldDelegate) => false;
+  bool shouldRepaint(_FramePainter oldDelegate) => oldDelegate.color != color;
 }

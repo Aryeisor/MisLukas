@@ -8,7 +8,8 @@ import '../../theme/app_spacing.dart';
 
 /// Recibo de muestra para la galería de componentes, dibujado en memoria:
 /// la app no incluye fotos de recibos. Devuelve el PNG y el recuadro de la
-/// fila del total, en píxeles. Solo se usa en modo desarrollo.
+/// fila del total, en píxeles. Solo se usa en modo desarrollo. Es una "foto"
+/// de papel: siempre con los colores del modo claro.
 Future<(Uint8List, Rect)> drawSampleReceipt(TextStyle style) async {
   const width = 360.0;
   const lineHeight = 28.0;
@@ -26,7 +27,7 @@ Future<(Uint8List, Rect)> drawSampleReceipt(TextStyle style) async {
   final canvas = Canvas(recorder)
     ..drawRect(
       const Rect.fromLTWH(0, 0, width, height),
-      Paint()..color = AppColors.surface,
+      Paint()..color = AppPalette.light.surface,
     );
   Rect? totalRow;
   for (var i = 0; i < lines.length; i++) {
@@ -71,7 +72,7 @@ void _paint(
   final painter = TextPainter(
     text: TextSpan(
       text: text,
-      style: style.copyWith(color: AppColors.textPrimary),
+      style: style.copyWith(color: AppPalette.light.textPrimary),
     ),
     textDirection: TextDirection.ltr,
   )..layout();

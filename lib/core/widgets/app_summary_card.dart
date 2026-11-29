@@ -41,12 +41,12 @@ class AppSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final mutedStyle = textTheme.bodySmall?.copyWith(
-      color: AppColors.primaryLight,
+      color: context.palette.onBrandFillMuted,
     );
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.primary,
+        color: context.palette.brandFill,
         borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       clipBehavior: Clip.antiAlias,
@@ -83,7 +83,7 @@ class AppSummaryCard extends StatelessWidget {
                   child: Text(
                     value,
                     style: textTheme.headlineLarge?.copyWith(
-                      color: AppColors.surface,
+                      color: context.palette.onBrandFill,
                     ),
                   ),
                 ),
@@ -131,7 +131,7 @@ class _SummaryItemView extends StatelessWidget {
                 child: Icon(
                   item.icon,
                   size: AppSizes.iconSm,
-                  color: AppColors.primaryLight,
+                  color: context.palette.onBrandFillMuted,
                 ),
               ),
               const SizedBox(width: AppSpacing.xs),
@@ -139,7 +139,7 @@ class _SummaryItemView extends StatelessWidget {
                 child: Text(
                   item.label,
                   style: textTheme.bodySmall?.copyWith(
-                    color: AppColors.primaryLight,
+                    color: context.palette.onBrandFillMuted,
                   ),
                 ),
               ),
@@ -152,7 +152,7 @@ class _SummaryItemView extends StatelessWidget {
             child: Text(
               item.value,
               style: textTheme.titleMedium?.copyWith(
-                color: AppColors.surface,
+                color: context.palette.onBrandFill,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -176,7 +176,7 @@ class _DecorCircle extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.surface.withValues(alpha: opacity),
+        color: context.palette.onBrandFill.withValues(alpha: opacity),
       ),
     );
   }

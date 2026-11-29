@@ -20,6 +20,7 @@ import '../../auth/presentation/sign_out_messages.dart';
 import '../../auth/presentation/widgets/sign_out_dialog.dart';
 import 'profile_view_model.dart';
 import 'widgets/app_lock_settings_tile.dart';
+import 'widgets/appearance_settings_tile.dart';
 import 'widgets/notification_settings_tile.dart';
 
 /// Perfil (pantalla 10, docs/05 §5.2): datos del usuario, estado de la
@@ -153,6 +154,8 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             const NotificationSettingsTile(),
+            const SizedBox(height: AppSpacing.sm),
+            const AppearanceSettingsTile(),
             const _GroupHeader('Privacidad y legal'),
             _LinkTile(
               icon: Icons.privacy_tip_outlined,
@@ -248,7 +251,7 @@ class _LinkTile extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) => Row(
               children: [
-                Icon(icon, color: AppColors.textSecondary),
+                Icon(icon, color: context.palette.textSecondary),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(child: Text(title, style: textTheme.titleSmall)),
                 const SizedBox(width: AppSpacing.sm),
@@ -265,7 +268,7 @@ class _LinkTile extends StatelessWidget {
                           child: Text(
                             value,
                             style: textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.palette.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -274,9 +277,9 @@ class _LinkTile extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacing.xs),
                       ],
-                      const Icon(
+                      Icon(
                         Icons.chevron_right,
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     ],
                   ),

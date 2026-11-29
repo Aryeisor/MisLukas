@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/config/app_localization.dart';
 import 'core/router/app_router.dart';
 import 'core/sync/sync_controller.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_mode_controller.dart';
 import 'features/auth/presentation/app_lock/app_lock_gate.dart';
 import 'features/auth/presentation/app_lock/app_lock_offer_launcher.dart';
 import 'features/auth/presentation/widgets/foreign_data_prompt.dart';
@@ -23,18 +26,27 @@ class MisLukasApp extends ConsumerWidget {
       title: 'MisLukas',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeModeControllerProvider.select((s) => s.mode)),
       locale: appLocale,
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
       routerConfig: ref.watch(appRouterProvider),
       // El bloqueo va por fuera de todo: tapa las pantallas y los diálogos
       // de los avisos de abajo, que además esperan al desbloqueo.
-      builder: (context, child) => AppLockGate(
-        child: ForeignDataPrompt(
-          child: WelcomeLauncher(
-            child: NotificationTapLauncher(
-              child: AppLockOfferLauncher(
-                child: SyncTriggers(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        // Íconos de las barras del sistema con el brillo del tema.
+        value: AppTheme.overlayStyle(
+          context.palette,
+          Theme.of(context).brightness,
+        ),
+        child: AppLockGate(
+          child: ForeignDataPrompt(
+            child: WelcomeLauncher(
+              child: NotificationTapLauncher(
+                child: AppLockOfferLauncher(
+                  child: SyncTriggers(child: child ?? const SizedBox.shrink()),
+                ),
               ),
             ),
           ),

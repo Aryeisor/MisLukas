@@ -23,19 +23,19 @@ class AppBadge extends StatelessWidget {
     // como una SelectableOptionCard seleccionada (fondo primaryLight).
     final (background, border, foreground) = switch (tone) {
       AppBadgeTone.primary => (
-        AppColors.primaryLight,
-        AppColors.infoBorder,
-        AppColors.primary,
+        context.palette.infoBackground,
+        context.palette.infoBorder,
+        context.palette.infoText,
       ),
       AppBadgeTone.error => (
-        AppColors.errorLight,
-        AppColors.errorBorder,
-        AppColors.error,
+        context.palette.errorLight,
+        context.palette.errorBorder,
+        context.palette.errorText,
       ),
       AppBadgeTone.neutral => (
-        AppColors.surfaceMuted,
-        AppColors.border,
-        AppColors.textSecondary,
+        context.palette.surfaceMuted,
+        context.palette.border,
+        context.palette.textSecondary,
       ),
     };
 
@@ -50,10 +50,8 @@ class AppBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: foreground,
-          letterSpacing: 0,
-        ),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: foreground, letterSpacing: 0),
       ),
     );
   }
