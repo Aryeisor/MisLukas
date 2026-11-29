@@ -30,6 +30,7 @@ Las pruebas de Flutter están en `test/`, con la misma estructura de `lib/`. Cub
 | ---------- | ------- | ------------------------------ | --------------------------- |
 | 2026-10-18 | 3.47.5  | `flutter test --concurrency=1` | 665 pruebas, todas pasan    |
 | 2026-10-18 | 3.47.5  | `flutter analyze`              | Sin errores ni advertencias |
+| 2026-11-28 | 3.47.5  | `flutter test --concurrency=1` | 855 pruebas, todas pasan    |
 
 En el computador de desarrollo la suite se ejecuta con `--concurrency=1`: con más procesos en paralelo, el equipo se queda sin memoria. El resultado es el mismo; solo tarda más (unos 5 minutos).
 
