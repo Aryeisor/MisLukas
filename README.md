@@ -390,7 +390,6 @@ El historial de commits (`git log --oneline -30`) muestra una rama por fase del 
 
 ## Estado del proyecto y limitaciones conocidas
 
-- Fase actual de desarrollo: **6** (funciones del dispositivo), según `CLAUDE.md`.
 - **iOS**: la app compila desde el mismo código, pero queda pendiente compilarla y probarla en un Mac (no hay evidencia de pruebas en iOS en `docs/09-pruebas.md`).
 - Modo oscuro: la pantalla de arranque nativa de Android sigue el modo del celular, no la preferencia elegida en la app.
 - El respaldo de fotos de recibos en Supabase Storage y la eliminación de solo la foto de un recibo quedan pendientes (`docs/08-seguridad.md` §8.9.3).
