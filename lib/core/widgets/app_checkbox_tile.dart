@@ -56,10 +56,10 @@ class _AppCheckboxTileState extends State<AppCheckboxTile> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final baseStyle = textTheme.bodySmall?.copyWith(
-      color: AppColors.textSecondary,
+      color: context.palette.textSecondary,
     );
     final linkStyle = baseStyle?.copyWith(
-      color: AppColors.primary,
+      color: context.palette.primary,
       fontWeight: FontWeight.w600,
     );
 
@@ -99,4 +99,3 @@ class _AppCheckboxTileState extends State<AppCheckboxTile> {
     );
   }
 }
-

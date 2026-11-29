@@ -99,14 +99,14 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                       child: Container(
                         width: AppSizes.iconBoxLg,
                         height: AppSizes.iconBoxLg,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primaryLight,
+                        decoration: BoxDecoration(
+                          color: context.palette.primaryLight,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.lock_outline,
                           size: AppSizes.iconXl,
-                          color: AppColors.primary,
+                          color: context.palette.primary,
                         ),
                       ),
                     ),
@@ -125,7 +125,7 @@ class _UnlockScreenState extends ConsumerState<UnlockScreen> {
                     AppLockController.unlockReason,
                     textAlign: TextAlign.center,
                     style: textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.palette.textSecondary,
                     ),
                   ),
                   if (lock.message case final message?) ...[

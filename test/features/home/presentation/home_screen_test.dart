@@ -23,7 +23,7 @@ void main() {
     expect(find.text('Presupuesto de mercado al 78%'), findsOneWidget);
     expect(find.text('Te quedan \$253.000 para fin de mes'), findsOneWidget);
     expect(find.text('Últimos movimientos'), findsOneWidget);
-    expect(find.byTooltip('Notificaciones'), findsOneWidget);
+    expect(find.byTooltip('Cambiar a modo oscuro'), findsOneWidget);
     expect(
       find.widgetWithText(AppPrimaryButton, 'Nuevo movimiento'),
       findsOneWidget,

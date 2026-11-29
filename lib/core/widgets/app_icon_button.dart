@@ -24,10 +24,10 @@ class AppIconButton extends StatelessWidget {
       onPressed: onPressed,
       icon: Icon(icon, size: AppSizes.iconMd),
       style: IconButton.styleFrom(
-        foregroundColor: AppColors.textPrimary,
-        backgroundColor: AppColors.surface,
+        foregroundColor: context.palette.textPrimary,
+        backgroundColor: context.palette.surface,
         fixedSize: const Size.square(AppSpacing.minTouchTarget),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.palette.controlBorder),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),

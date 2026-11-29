@@ -46,7 +46,10 @@ int savingsWithoutInterest({
 }
 
 /// Con interés = P × ((1 + r)^n − 1) / r.
-int savingsWithInterest({required int monthlyContribution, required int years}) {
+int savingsWithInterest({
+  required int monthlyContribution,
+  required int years,
+}) {
   final n = _months(years);
   final r = monthlySavingsRate;
   final factor = (math.pow(1 + r, n) - 1) / r;

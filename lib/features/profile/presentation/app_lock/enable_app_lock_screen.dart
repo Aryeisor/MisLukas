@@ -12,7 +12,8 @@ import 'enable_app_lock_view_model.dart';
 class EnableAppLockScreen extends ConsumerWidget {
   const EnableAppLockScreen({super.key});
 
-  static const String enabledMessage = 'Ingreso con huella, rostro o PIN activado';
+  static const String enabledMessage =
+      'Ingreso con huella, rostro o PIN activado';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

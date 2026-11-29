@@ -9,18 +9,18 @@ void main() {
   testWidgets('AppDonutChart describe sus porciones', (tester) async {
     await pumpThemed(
       tester,
-      const Center(
+      Center(
         child: AppDonutChart(
           semanticsPrefix: 'Gastos por categoría',
           segments: [
             AppChartSegment(
               value: 38,
-              color: AppColors.categoryMercado,
+              color: AppPalette.light.categoryMercado,
               label: 'Mercado 38%',
             ),
             AppChartSegment(
               value: 62,
-              color: AppColors.categoryOcio,
+              color: AppPalette.light.categoryOcio,
               label: 'Ocio 62%',
             ),
           ],
@@ -37,10 +37,7 @@ void main() {
   });
 
   testWidgets('AppDonutChart sin valores no falla', (tester) async {
-    await pumpThemed(
-      tester,
-      const Center(child: AppDonutChart(segments: [])),
-    );
+    await pumpThemed(tester, const Center(child: AppDonutChart(segments: [])));
     expect(tester.takeException(), isNull);
   });
 
@@ -78,7 +75,9 @@ void main() {
     expect(find.text('Con interés (7% EA)'), findsOneWidget);
   });
 
-  testWidgets('AppStatCard muestra etiqueta, valor y destacado', (tester) async {
+  testWidgets('AppStatCard muestra etiqueta, valor y destacado', (
+    tester,
+  ) async {
     await pumpThemed(
       tester,
       const AppStatCard(
@@ -99,7 +98,7 @@ void main() {
   testWidgets('AppVariationBar es decorativa', (tester) async {
     await pumpThemed(
       tester,
-      const AppVariationBar(fraction: 1.5, color: AppColors.error),
+      AppVariationBar(fraction: 1.5, color: AppPalette.light.error),
     );
     expect(tester.takeException(), isNull);
   });

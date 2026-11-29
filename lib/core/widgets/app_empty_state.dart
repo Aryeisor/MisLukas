@@ -34,21 +34,29 @@ class AppEmptyState extends StatelessWidget {
             child: Container(
               width: AppSizes.iconBoxLg,
               height: AppSizes.iconBoxLg,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryLight,
+              decoration: BoxDecoration(
+                color: context.palette.primaryLight,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: AppSizes.iconXl, color: AppColors.primary),
+              child: Icon(
+                icon,
+                size: AppSizes.iconXl,
+                color: context.palette.primary,
+              ),
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text(title, style: textTheme.titleMedium, textAlign: TextAlign.center),
+          Text(
+            title,
+            style: textTheme.titleMedium,
+            textAlign: TextAlign.center,
+          ),
           if (description != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
               description!,
               style: textTheme.bodyMedium?.copyWith(
-                color: AppColors.textSecondary,
+                color: context.palette.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

@@ -56,6 +56,7 @@ class AppDonutChart extends StatelessWidget {
             painter: _DonutPainter(
               segments: segments,
               strokeWidth: strokeWidth,
+              trackColor: context.palette.border,
             ),
             child: center == null
                 ? null
@@ -74,10 +75,15 @@ class AppDonutChart extends StatelessWidget {
 }
 
 class _DonutPainter extends CustomPainter {
-  _DonutPainter({required this.segments, required this.strokeWidth});
+  _DonutPainter({
+    required this.segments,
+    required this.strokeWidth,
+    required this.trackColor,
+  });
 
   final List<AppChartSegment> segments;
   final double strokeWidth;
+  final Color trackColor;
 
   // Separación entre porciones, en radianes.
   static const double _gap = 0.04;
@@ -94,7 +100,7 @@ class _DonutPainter extends CustomPainter {
 
     final total = segments.fold<int>(0, (sum, s) => sum + math.max(0, s.value));
     if (total <= 0) {
-      canvas.drawArc(rect, 0, 2 * math.pi, false, paint..color = AppColors.border);
+      canvas.drawArc(rect, 0, 2 * math.pi, false, paint..color = trackColor);
       return;
     }
 
@@ -105,7 +111,13 @@ class _DonutPainter extends CustomPainter {
     for (final segment in visible) {
       final sweep = 2 * math.pi * segment.value / total;
       final drawn = math.max(0.0, sweep - gap);
-      canvas.drawArc(rect, start + gap / 2, drawn, false, paint..color = segment.color);
+      canvas.drawArc(
+        rect,
+        start + gap / 2,
+        drawn,
+        false,
+        paint..color = segment.color,
+      );
       start += sweep;
     }
   }
@@ -113,5 +125,6 @@ class _DonutPainter extends CustomPainter {
   @override
   bool shouldRepaint(_DonutPainter oldDelegate) =>
       oldDelegate.segments != segments ||
-      oldDelegate.strokeWidth != strokeWidth;
+      oldDelegate.strokeWidth != strokeWidth ||
+      oldDelegate.trackColor != trackColor;
 }

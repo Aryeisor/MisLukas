@@ -219,7 +219,7 @@ class _BudgetCard extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           AppVariationBar(
             fraction: line.spent / budget.limitAmount,
-            color: _usageColor(percent),
+            color: _usageColor(percent, context.palette),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text('$percent% · $status', style: textTheme.bodySmall),
@@ -247,13 +247,13 @@ class _BudgetCard extends ConsumerWidget {
 
   /// Azul bajo el 75%, amarillo desde el 75% y rojo desde el 100%. El texto
   /// lleva el porcentaje: el color no es la única señal.
-  static Color _usageColor(int percent) {
+  static Color _usageColor(int percent, AppPalette palette) {
     if (percent >= BudgetAlertThreshold.exceeded.percent) {
-      return AppColors.error;
+      return palette.error;
     }
     if (percent >= BudgetAlertThreshold.warning.percent) {
-      return AppColors.warning;
+      return palette.warning;
     }
-    return AppColors.primary;
+    return palette.primary;
   }
 }

@@ -283,7 +283,7 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
                 ])
                   AppChartSegment(
                     value: value,
-                    color: kind.color,
+                    color: kind.color(context.palette),
                     label: '${kind.label} $value%',
                   ),
               ],
@@ -291,16 +291,16 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
             ),
           ),
           _gap,
-          const AppLegendItem(
-            color: AppColors.categoryMercado,
+          AppLegendItem(
+            color: context.palette.categoryMercado,
             label: 'Mercado',
             value: '38%',
             prominent: true,
           ),
           _gap,
-          const AppVariationBar(fraction: 0.4, color: AppColors.error),
+          AppVariationBar(fraction: 0.4, color: context.palette.error),
           _gap,
-          const AppVariationBar(fraction: 0.25, color: AppColors.success),
+          AppVariationBar(fraction: 0.25, color: context.palette.success),
           _gap,
           const AppBarComparisonChart(
             secondaryLabel: 'Sin interés',

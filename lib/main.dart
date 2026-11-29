@@ -8,6 +8,7 @@ import 'core/notifications/local_notifications.dart';
 import 'core/security/app_lock_store.dart';
 import 'core/security/device_session_store.dart';
 import 'core/security/secure_auth_storage.dart';
+import 'core/theme/theme_mode_controller.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
 import 'features/auth/presentation/password_recovery_flow.dart';
 
@@ -51,6 +52,11 @@ Future<void> main() async {
       .readEnabled()
       .catchError((Object _) => false);
 
+  // Apariencia guardada: el primer cuadro ya sale en el modo elegido.
+  final themeMode = await const SecureThemeModeStore().read().catchError(
+    (Object _) => null,
+  );
+
   // Antes de runApp para saber si una notificación abrió la app. No pide el
   // permiso: se pide al crear el primer presupuesto (docs/07 §7.9).
   final notifications = LocalNotifications();
@@ -62,6 +68,7 @@ Future<void> main() async {
         initialLocalOwnerProvider.overrideWithValue(owner),
         initialParkedUserProvider.overrideWithValue(parkedUser),
         initialAppLockEnabledProvider.overrideWithValue(appLockEnabled),
+        initialThemeModeProvider.overrideWithValue(themeMode),
         localNotificationsProvider.overrideWithValue(notifications),
       ],
       child: const MisLukasApp(),

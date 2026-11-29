@@ -32,7 +32,9 @@ Future<SignOutChoice> showSignOutDialog(
     builder: (dialogContext) {
       void choose(SignOutChoice choice) =>
           Navigator.of(dialogContext).pop(choice);
-      final wipeStyle = TextButton.styleFrom(foregroundColor: AppColors.error);
+      final wipeStyle = TextButton.styleFrom(
+        foregroundColor: dialogContext.palette.error,
+      );
       return AlertDialog(
         title: const Text(signOutConfirmTitle),
         content: Text(

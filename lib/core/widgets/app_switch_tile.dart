@@ -34,7 +34,7 @@ class AppSwitchTile extends StatelessWidget {
         child: Row(
           children: [
             if (icon != null) ...[
-              Icon(icon, color: AppColors.textSecondary),
+              Icon(icon, color: context.palette.textSecondary),
               const SizedBox(width: AppSpacing.md),
             ],
             Expanded(
@@ -47,7 +47,7 @@ class AppSwitchTile extends StatelessWidget {
                     Text(
                       subtitle!,
                       style: textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.palette.textSecondary,
                       ),
                     ),
                   ],

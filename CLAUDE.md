@@ -218,6 +218,15 @@ Decisiones tomadas durante el desarrollo que ajustan o precisan la documentació
   - `/profile/legal/:document` (`LegalDocumentScreen`, `LegalDocument` en `core/config/legal_documents.dart`: `politica` y `terminos`): pública en `authRedirect` (prefijo `AppRoutes.legalPrefix`), un documento desconocido va a /profile. Lee `docs/legal/*.md`, declarados como assets en pubspec (fuente única, sin conexión), con `rootBundle.loadString(cache: false)` (la caché deja Futures colgados entre pruebas de widgets). Parser propio `parseLegalMarkdown` (`profile/domain/legal/legal_markdown.dart`): `#`, `##`, párrafos, `-`, `**` y correos `<…>`; un párrafo todo en negrita que empieza por "Versión" se muestra como `AppBadge`.
   - `privacyPolicyVersion` (`core/config/legal_documents.dart`) es la única versión de la política: la usan `signUp` (`politica_version`) y la ruta del archivo de la política.
   - Los enlaces del registro abren los documentos con `push`: el formulario conserva lo escrito.
+- Modo oscuro (rama fase-8-modo-oscuro, docs/05 §5.4.6):
+  - `AppPalette` (`core/theme/app_colors.dart`) es una `ThemeExtension` con `light` (los valores de siempre, sin cambios visuales) y `dark` (paleta aprobada). Ya no existe `AppColors`. `AppTheme.light` y `AppTheme.dark` salen del mismo `_build`; en oscuro los roles del `ColorScheme` (onSurface, outline, surfaceContainer*) vienen de la paleta, así diálogos, calendario, menús y casillas quedan oscuros. En claro el `ColorScheme` es el de siempre.
+  - Tokens agregados a la paleta aprobada: `controlBorder` (#64748B en oscuro: campos, botones con borde, chips; #2B3A52 daba 1,5:1), `disabled`/`onDisabled`, `selectedSegment` (#334155), `successText`/`errorText`/`infoBackground`/`infoText` (texto de banners y badges), `brandFill`/`onBrandFill`/`onBrandFillMuted` (tarjeta de saldo y "Área detectada", #2563EB con blanco en los dos modos), `snackSuccess`/`snackError`/`snackInfo`/`onSnack` (oscuro: #166534, #B91C1C, #2B3A52 con blanco) y `camera`/`onCamera` (visor y vista previa del recibo, siempre oscuros). El recibo de muestra de la galería usa `AppPalette.light` (es una foto de papel).
+  - `ThemeModeController` (`core/theme/theme_mode_controller.dart`): `ThemeModeState(mode, confirmed, askedThisSession)`, por defecto `ThemeMode.system` sin confirmar. `SecureThemeModeStore` guarda `mislukas.theme_mode` (`system`/`light`/`dark`) en `flutter_secure_storage`; la ausencia significa "sin confirmar". `main()` la lee antes de `runApp` (`initialThemeModeProvider`). Es del dispositivo: `LocalDataWiper` no la toca (ni el borrado total ni el de otra cuenta).
+  - Inicio: `ThemeModeButton` (`home/presentation/theme_mode_button.dart`) reemplaza la campana sin acción. Luna en claro / sol en oscuro, tooltip "Cambiar a modo oscuro/claro". Sin preferencia confirmada, cambia el modo y pregunta con `showAppConfirmDialog` ("Modo X", "¿Usar el modo X solo en esta sesión o como predeterminado?", "Solo esta sesión" / "Siempre"). "Siempre" guarda; "Solo esta sesión" (o cerrar el diálogo) no guarda y no vuelve a preguntar hasta reabrir la app. Confirmada, alterna y guarda.
+  - Perfil › Preferencias: `AppearanceSettingsTile` ("Apariencia", `AppChipGroup` Automático / Claro / Oscuro; chips porque con texto grande pasan de línea) siempre guarda (`setAlways`).
+  - `MaterialApp.router` tiene `theme`, `darkTheme` y `themeMode`; el `builder` envuelve todo en `AnnotatedRegion<SystemUiOverlayStyle>` (`AppTheme.overlayStyle`).
+  - Android: `values-night/styles.xml` fija `android:colorBackground` #0B1220 en `LaunchTheme` y `NormalTheme` (el splash usa `?android:colorBackground`). Limitación: el splash nativo sigue el modo del celular, no la preferencia de la app.
+  - `pumpScreen(dark: true)` monta una pantalla en oscuro; `MemoryThemeModeStore` en `test/helpers/`.
 - Fecha simulada solo en desarrollo: `clockProvider` usa `MonthShiftedClock` si `debugMonthOffsetProvider` es distinto de 0 y `kDebugMode`. Lo controlan "Adelantar un mes" y "Volver a la fecha real" en `DemoDataActions`; el desfase vive en memoria. Mientras está adelantada, todo lo que se guarda lleva fechas y `actualizado_en` futuros (que ganarían conflictos reales): solo se usa con una cuenta de prueba que se elimina al final.
 
 ## Stack
@@ -254,7 +263,7 @@ lib/
 ├── app.dart
 ├── core/
 │   ├── config/      # Variables de entorno
-│   ├── theme/       # AppColors, AppSpacing, AppRadius, AppTheme
+│   ├── theme/       # AppPalette (context.palette), AppSpacing, AppRadius, AppTheme, ThemeModeController
 │   ├── widgets/     # Componentes reutilizables
 │   ├── router/      # Rutas de go_router
 │   ├── utils/       # CurrencyFormatter, validaciones, fechas
@@ -280,11 +289,11 @@ Cada feature tiene `data/`, `domain/` y `presentation/`. Crea `data/` y `domain/
 
 - Nombres de clases, métodos y variables en **inglés**. Comentarios en **español**.
 - Todo texto visible para el usuario en **español**.
-- Usa siempre los tokens del tema (`AppColors`, `AppSpacing`, `AppRadius`, `Theme.of(context).textTheme`). **No escribas colores, tamaños ni espaciados a mano.**
+- Usa siempre los tokens del tema (`context.palette` de `AppPalette`, `AppSpacing`, `AppRadius`, `Theme.of(context).textTheme`). **No escribas colores, tamaños ni espaciados a mano.** Dentro del `builder` de un diálogo, la paleta se lee del contexto del diálogo (`dialogContext.palette`), no del de la pantalla. Los `CustomPainter` reciben los colores por parámetro.
 - Antes de crear un widget, revisa si ya existe en `lib/core/widgets/`.
 - Usa las APIs vigentes de Flutter; evita APIs deprecadas.
 - Las pruebas van en `test/` con la misma estructura de `lib/`.
-- Los colores de categoría usan el prefijo `category` (`AppColors.categoryMercado`, `AppColors.categoryIngreso`, etc.) para distinguirlos de los colores de estado (`success`, `error`).
+- Los colores de categoría usan el prefijo `category` (`palette.categoryMercado`, `palette.categoryIngreso`, etc.) para distinguirlos de los colores de estado (`success`, `error`). En widgets se usa `kind.color(context.palette)` y `kind.backgroundColor(context.palette)`.
 
 ## Componentes disponibles
 
@@ -293,11 +302,11 @@ En `lib/core/widgets/`. Importar siempre desde `package:mislukas/core/widgets/wi
 - `AppPrimaryButton`: botón oscuro de ancho completo para la acción principal; estados cargando y deshabilitado.
 - `AppSecondaryButton`: botón con borde de ancho completo, con badge opcional ("Próximamente") y variante `destructive` en rojo ("Eliminar movimiento").
 - `AppBadge`: etiqueta pequeña ("Recomendado", "Próximamente") en tono primary, error o neutral.
-- `AppTextField`: campo con etiqueta en mayúsculas, error, modo contraseña con ojo, `trailing` junto a la etiqueta, `maxLength`, `autofillHints`, `onSubmitted` y `suffixIcon` decorativo. Con `enabled: false` se ve atenuado (`AppColors.fieldDisabledBackground` por el `fillColor` del tema y `fieldDisabledText`), no recibe foco ni abre el teclado y el lector de pantalla dice la etiqueta, el valor y "No editable". El correo de `/profile/name` lo usa con candado (`Icons.lock_outline`, boceto 10a). Para estados atenuados se usan tokens con nombre en `app_colors.dart`, nunca colores sueltos (preparación para el modo oscuro).
+- `AppTextField`: campo con etiqueta en mayúsculas, error, modo contraseña con ojo, `trailing` junto a la etiqueta, `maxLength`, `autofillHints`, `onSubmitted` y `suffixIcon` decorativo. Con `enabled: false` se ve atenuado (`fieldDisabledBackground` por el `fillColor` del tema y `fieldDisabledText`, sin el borde de control), no recibe foco ni abre el teclado y el lector de pantalla dice la etiqueta, el valor y "No editable". El correo de `/profile/name` lo usa con candado (`Icons.lock_outline`, boceto 10a). Para estados atenuados se usan tokens con nombre en `app_colors.dart`, nunca colores sueltos.
 - `AppFieldLabel`: etiqueta de campo en mayúsculas ("CATEGORÍA SUGERIDA").
 - `AppAmountField`: campo grande de montos con "$", solo dígitos, puntos de miles y valor como `int`.
 - `AppSummaryCard`: tarjeta principal azul con valor destacado y datos secundarios (disponible del mes, ahorro promedio).
-- `AppIconButton`: botón cuadrado de 48 dp con solo ícono y tooltip (notificaciones, cerrar, volver).
+- `AppIconButton`: botón cuadrado de 48 dp con solo ícono y tooltip (modo claro/oscuro, cerrar, volver).
 - `AppCheckboxTile`: casilla con texto que puede incluir enlaces (`AppTextSegment`).
 - `AppPasswordStrength`: barra de fortaleza (Débil/Media/Fuerte) y lista de requisitos de contraseña.
 - `AppCodeField`: código de verificación de 6 dígitos en casillas, solo números, con autocompletado del código y error.
@@ -344,7 +353,7 @@ El estilo de cada categoría (etiqueta, color, fondo pastel, ícono) está en `C
 
 Detalle completo en `docs/05-diseno-ui.md`.
 
-- Fondo `#F8FAFC`, tarjetas blancas con borde sutil y sin sombra.
+- Fondo `#F8FAFC`, tarjetas blancas con borde sutil y sin sombra (modo claro). Modo oscuro: fondo `#0B1220`, tarjetas `#151E2E`, borde `#2B3A52` (docs/05 §5.4.6).
 - Azul primario `#2563EB` para destacados y pestaña activa. Botón de acción principal casi negro `#111827`, ancho completo, en la parte inferior.
 - Verde para ingresos y reducciones; rojo para gastos, errores y aumentos; amarillo para alertas. La información nunca depende solo del color: los montos llevan signo y las variaciones, porcentaje.
 - Áreas táctiles mínimas de 48 dp.

@@ -9,6 +9,7 @@ import '../../../core/utils/currency_formatter.dart';
 import '../../../core/widgets/widgets.dart';
 import 'home_state.dart';
 import 'home_view_model.dart';
+import 'theme_mode_button.dart';
 
 /// Pantalla de Inicio (pantalla 5, fig. 5.4).
 class HomeScreen extends ConsumerWidget {
@@ -180,12 +181,7 @@ class _Header extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.md),
-        // Sin acción por ahora: las notificaciones llegan en la Fase 6.
-        AppIconButton(
-          icon: Icons.notifications_none,
-          tooltip: 'Notificaciones',
-          onPressed: () {},
-        ),
+        const ThemeModeButton(),
       ],
     );
   }

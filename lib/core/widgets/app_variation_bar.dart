@@ -28,6 +28,7 @@ class AppVariationBar extends StatelessWidget {
           painter: _VariationBarPainter(
             fraction: fraction.clamp(0.0, 1.0),
             color: color,
+            trackColor: context.palette.surfaceMuted,
           ),
         ),
       ),
@@ -36,17 +37,22 @@ class AppVariationBar extends StatelessWidget {
 }
 
 class _VariationBarPainter extends CustomPainter {
-  _VariationBarPainter({required this.fraction, required this.color});
+  _VariationBarPainter({
+    required this.fraction,
+    required this.color,
+    required this.trackColor,
+  });
 
   final double fraction;
   final Color color;
+  final Color trackColor;
 
   @override
   void paint(Canvas canvas, Size size) {
     final radius = Radius.circular(size.height / 2);
     canvas.drawRRect(
       RRect.fromRectAndRadius(Offset.zero & size, radius),
-      Paint()..color = AppColors.surfaceMuted,
+      Paint()..color = trackColor,
     );
     if (fraction <= 0) return;
     // Un mínimo del alto para que las variaciones pequeñas se vean.
@@ -59,5 +65,7 @@ class _VariationBarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_VariationBarPainter oldDelegate) =>
-      oldDelegate.fraction != fraction || oldDelegate.color != color;
+      oldDelegate.fraction != fraction ||
+      oldDelegate.color != color ||
+      oldDelegate.trackColor != trackColor;
 }

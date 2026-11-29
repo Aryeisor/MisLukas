@@ -36,16 +36,18 @@ class AppBarComparisonChart extends StatelessWidget {
     required this.groups,
     required this.secondaryLabel,
     required this.primaryLabel,
-    this.secondaryColor = AppColors.disabled,
-    this.primaryColor = AppColors.primary,
+    this.secondaryColor,
+    this.primaryColor,
     this.height = AppSizes.chartHeight,
   });
 
   final List<AppBarGroup> groups;
   final String secondaryLabel;
   final String primaryLabel;
-  final Color secondaryColor;
-  final Color primaryColor;
+
+  /// Por defecto, `disabled` y `primary` de la paleta del tema.
+  final Color? secondaryColor;
+  final Color? primaryColor;
 
   /// Alto del área de las barras, sin contar las etiquetas.
   final double height;
@@ -53,6 +55,8 @@ class AppBarComparisonChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labelStyle = Theme.of(context).textTheme.bodySmall!;
+    final secondary = secondaryColor ?? context.palette.disabled;
+    final primary = primaryColor ?? context.palette.primary;
     final textScaler = MediaQuery.textScalerOf(context);
     final labelHeight = (TextPainter(
       text: TextSpan(text: 'A', style: labelStyle),
@@ -74,8 +78,8 @@ class AppBarComparisonChart extends StatelessWidget {
               child: CustomPaint(
                 painter: _BarComparisonPainter(
                   groups: groups,
-                  secondaryColor: secondaryColor,
-                  primaryColor: primaryColor,
+                  secondaryColor: secondary,
+                  primaryColor: primary,
                   barsHeight: height,
                   labelStyle: labelStyle,
                   textScaler: textScaler,
@@ -90,12 +94,12 @@ class AppBarComparisonChart extends StatelessWidget {
           runSpacing: AppSpacing.xs,
           children: [
             AppLegendItem(
-              color: secondaryColor,
+              color: secondary,
               label: secondaryLabel,
               shape: AppLegendShape.square,
             ),
             AppLegendItem(
-              color: primaryColor,
+              color: primary,
               label: primaryLabel,
               shape: AppLegendShape.square,
             ),
@@ -117,6 +121,8 @@ class _BarComparisonPainter extends CustomPainter {
   });
 
   final List<AppBarGroup> groups;
+
+  /// Por defecto, `disabled` y `primary` de la paleta del tema.
   final Color secondaryColor;
   final Color primaryColor;
   final double barsHeight;
@@ -165,10 +171,24 @@ class _BarComparisonPainter extends CustomPainter {
       final secondaryLeft = centerX - _barGap / 2 - barWidth;
       final primaryLeft = centerX + _barGap / 2;
 
-      _drawBar(canvas, secondaryLeft, barWidth, group.secondary, maxValue,
-          secondaryColor, radius);
-      _drawBar(canvas, primaryLeft, barWidth, group.primary, maxValue,
-          primaryColor, radius);
+      _drawBar(
+        canvas,
+        secondaryLeft,
+        barWidth,
+        group.secondary,
+        maxValue,
+        secondaryColor,
+        radius,
+      );
+      _drawBar(
+        canvas,
+        primaryLeft,
+        barWidth,
+        group.primary,
+        maxValue,
+        primaryColor,
+        radius,
+      );
 
       // La última etiqueta siempre se muestra; las demás, cada [step] grupos.
       if ((groups.length - 1 - i) % step == 0) {

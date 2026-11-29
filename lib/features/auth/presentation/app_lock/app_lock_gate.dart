@@ -114,7 +114,7 @@ class PrivacyCover extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return ColoredBox(
-      color: AppColors.background,
+      color: context.palette.background,
       child: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

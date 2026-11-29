@@ -15,13 +15,13 @@ class AppLogo extends StatelessWidget {
         width: AppSizes.iconBoxLg,
         height: AppSizes.iconBoxLg,
         decoration: BoxDecoration(
-          color: AppColors.primaryLight,
+          color: context.palette.primaryLight,
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.attach_money_rounded,
           size: AppSizes.iconXl,
-          color: AppColors.primary,
+          color: context.palette.primary,
         ),
       ),
     );

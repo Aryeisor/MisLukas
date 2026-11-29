@@ -28,27 +28,27 @@ class AppBanner extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final (background, border, foreground, defaultIcon) = switch (variant) {
       AppBannerVariant.warning => (
-        AppColors.warningBackground,
-        AppColors.warningBorder,
-        AppColors.warningText,
+        context.palette.warningBackground,
+        context.palette.warningBorder,
+        context.palette.warningText,
         Icons.warning_amber_rounded,
       ),
       AppBannerVariant.success => (
-        AppColors.successLight,
-        AppColors.successBorder,
-        AppColors.success,
+        context.palette.successLight,
+        context.palette.successBorder,
+        context.palette.successText,
         Icons.check_circle_outline,
       ),
       AppBannerVariant.error => (
-        AppColors.errorLight,
-        AppColors.errorBorder,
-        AppColors.error,
+        context.palette.errorLight,
+        context.palette.errorBorder,
+        context.palette.errorText,
         Icons.error_outline,
       ),
       AppBannerVariant.info => (
-        AppColors.primaryLight,
-        AppColors.infoBorder,
-        AppColors.primary,
+        context.palette.infoBackground,
+        context.palette.infoBorder,
+        context.palette.infoText,
         Icons.info_outline,
       ),
     };

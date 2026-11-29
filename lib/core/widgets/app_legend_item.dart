@@ -66,7 +66,7 @@ class AppLegendItem extends StatelessWidget {
               value!,
               style: textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: valueColor ?? AppColors.textPrimary,
+                color: valueColor ?? context.palette.textPrimary,
               ),
             ),
           ],

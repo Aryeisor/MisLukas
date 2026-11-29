@@ -38,8 +38,7 @@ class ReportsScreen extends ConsumerWidget {
           AppEmptyState(
             icon: Icons.pie_chart_outline,
             title: 'Aún no tienes gastos este mes',
-            description:
-                'Cuando registres tus gastos, aquí verás en qué se va tu dinero.',
+            description: 'Cuando registres tus gastos, aquí verás en qué se va tu dinero.',
             actionLabel: 'Registrar un gasto',
             onAction: () => context.push(AppRoutes.newMovement),
           ),
@@ -149,7 +148,7 @@ class _CategoryCard extends StatelessWidget {
         for (final share in data.shares)
           AppChartSegment(
             value: share.amount,
-            color: share.category.color,
+            color: share.category.color(context.palette),
             label: '${share.category.label} ${share.percent}%',
           ),
       ],
@@ -159,7 +158,7 @@ class _CategoryCard extends StatelessWidget {
           Text(
             'Total',
             style: textTheme.bodySmall?.copyWith(
-              color: AppColors.textPrimary,
+              color: context.palette.textPrimary,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -173,7 +172,7 @@ class _CategoryCard extends StatelessWidget {
         for (var i = 0; i < data.shares.length; i++) ...[
           if (i > 0) const SizedBox(height: AppSpacing.sm),
           AppLegendItem(
-            color: data.shares[i].category.color,
+            color: data.shares[i].category.color(context.palette),
             label: data.shares[i].category.label,
             value: '${data.shares[i].percent}%',
             prominent: true,
@@ -241,17 +240,17 @@ class _ComparisonCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
           ],
           const SizedBox(height: AppSpacing.xs),
-          const Wrap(
+          Wrap(
             spacing: AppSpacing.lg,
             runSpacing: AppSpacing.xs,
             children: [
               AppLegendItem(
-                color: AppColors.error,
+                color: context.palette.error,
                 label: 'Aumento',
                 shape: AppLegendShape.square,
               ),
               AppLegendItem(
-                color: AppColors.success,
+                color: context.palette.success,
                 label: 'Reducción',
                 shape: AppLegendShape.square,
               ),
@@ -279,10 +278,10 @@ class _VariationRow extends StatelessWidget {
     final textScaler = MediaQuery.textScalerOf(context);
     final change = item.percentChange;
     final color = change > 0
-        ? AppColors.error
+        ? context.palette.error
         : change < 0
-        ? AppColors.success
-        : AppColors.textSecondary;
+        ? context.palette.success
+        : context.palette.textSecondary;
     // Signo explícito: la información no depende solo del color.
     final percentText = change > 0
         ? '+$change%'
@@ -316,7 +315,7 @@ class _VariationRow extends StatelessWidget {
             return Column(
               children: [
                 AppLegendItem(
-                  color: item.category.color,
+                  color: item.category.color(context.palette),
                   label: item.category.label,
                   value: percentText,
                   valueColor: color,
@@ -333,7 +332,7 @@ class _VariationRow extends StatelessWidget {
               SizedBox(
                 width: nameWidth,
                 child: AppLegendItem(
-                  color: item.category.color,
+                  color: item.category.color(context.palette),
                   label: item.category.label,
                   prominent: true,
                 ),
@@ -345,10 +344,8 @@ class _VariationRow extends StatelessWidget {
                 child: Text(
                   percentText,
                   textAlign: TextAlign.end,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: color,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w700, color: color),
                 ),
               ),
             ],

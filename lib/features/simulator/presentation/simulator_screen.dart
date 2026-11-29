@@ -249,14 +249,17 @@ class _HorizonCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text('Horizonte de tiempo', style: textTheme.titleMedium),
+                child: Text(
+                  'Horizonte de tiempo',
+                  style: textTheme.titleMedium,
+                ),
               ),
               const SizedBox(width: AppSpacing.sm),
               ExcludeSemantics(
                 child: Text(
                   yearsLabel(years),
                   style: textTheme.headlineSmall?.copyWith(
-                    color: AppColors.primary,
+                    color: context.palette.primary,
                   ),
                 ),
               ),
@@ -343,7 +346,10 @@ class _ContributionCard extends StatelessWidget {
 
 /// Tarjetas de resultado lado a lado; se apilan si no caben.
 class _ResultCards extends StatelessWidget {
-  const _ResultCards({required this.withoutInterest, required this.withInterest});
+  const _ResultCards({
+    required this.withoutInterest,
+    required this.withInterest,
+  });
 
   final Widget withoutInterest;
   final Widget withInterest;

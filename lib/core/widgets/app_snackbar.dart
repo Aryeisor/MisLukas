@@ -6,16 +6,20 @@ import '../theme/app_spacing.dart';
 /// Mensajes breves en la parte inferior que desaparecen solos.
 abstract final class AppSnackbar {
   /// Mensaje de éxito en verde, por ejemplo "Gasto guardado".
-  static void success(BuildContext context, String message) =>
-      _show(context, message, AppColors.success, Icons.check_circle_outline);
+  static void success(BuildContext context, String message) => _show(
+    context,
+    message,
+    context.palette.snackSuccess,
+    Icons.check_circle_outline,
+  );
 
   /// Mensaje de error en rojo.
   static void error(BuildContext context, String message) =>
-      _show(context, message, AppColors.error, Icons.error_outline);
+      _show(context, message, context.palette.snackError, Icons.error_outline);
 
   /// Mensaje informativo neutro, por ejemplo "Disponible próximamente".
   static void info(BuildContext context, String message) =>
-      _show(context, message, AppColors.action, Icons.info_outline);
+      _show(context, message, context.palette.snackInfo, Icons.info_outline);
 
   static void _show(
     BuildContext context,
@@ -30,7 +34,7 @@ abstract final class AppSnackbar {
           backgroundColor: background,
           content: Row(
             children: [
-              Icon(icon, size: AppSizes.iconMd, color: AppColors.surface),
+              Icon(icon, size: AppSizes.iconMd, color: context.palette.onSnack),
               const SizedBox(width: AppSpacing.sm),
               Expanded(child: Text(message)),
             ],

@@ -100,51 +100,55 @@ class _AppTextFieldState extends State<AppTextField> {
           },
         ),
         const SizedBox(height: AppSpacing.sm),
-        _lockedSemantics(TextField(
-          controller: widget.controller,
-          onChanged: widget.onChanged,
-          onSubmitted: widget.onSubmitted,
-          maxLength: widget.maxLength,
-          autofillHints: widget.autofillHints,
-          enabled: widget.enabled,
-          keyboardType: widget.isPassword
-              ? TextInputType.visiblePassword
-              : widget.keyboardType,
-          textInputAction: widget.textInputAction,
-          obscureText: obscure,
-          enableSuggestions: !widget.isPassword,
-          autocorrect: !widget.isPassword,
-          style: widget.enabled
-              ? textTheme.bodyMedium
-              : textTheme.bodyMedium?.copyWith(
-                  color: AppColors.fieldDisabledText,
-                ),
-          decoration: InputDecoration(
-            hintText: widget.hint,
-            errorText: widget.errorText,
-            suffixIcon: widget.isPassword
-                ? IconButton(
-                    tooltip: obscure ? 'Mostrar contraseña' : 'Ocultar contraseña',
-                    onPressed: () => setState(() => _obscured = !_obscured),
-                    icon: Icon(
-                      obscure
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      size: AppSizes.iconMd,
-                      color: AppColors.textSecondary,
-                    ),
-                  )
-                : widget.suffixIcon == null
-                ? null
-                : ExcludeSemantics(
-                    child: Icon(
-                      widget.suffixIcon,
-                      size: AppSizes.iconMd,
-                      color: AppColors.fieldDisabledText,
-                    ),
+        _lockedSemantics(
+          TextField(
+            controller: widget.controller,
+            onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
+            maxLength: widget.maxLength,
+            autofillHints: widget.autofillHints,
+            enabled: widget.enabled,
+            keyboardType: widget.isPassword
+                ? TextInputType.visiblePassword
+                : widget.keyboardType,
+            textInputAction: widget.textInputAction,
+            obscureText: obscure,
+            enableSuggestions: !widget.isPassword,
+            autocorrect: !widget.isPassword,
+            style: widget.enabled
+                ? textTheme.bodyMedium
+                : textTheme.bodyMedium?.copyWith(
+                    color: context.palette.fieldDisabledText,
                   ),
+            decoration: InputDecoration(
+              hintText: widget.hint,
+              errorText: widget.errorText,
+              suffixIcon: widget.isPassword
+                  ? IconButton(
+                      tooltip: obscure
+                          ? 'Mostrar contraseña'
+                          : 'Ocultar contraseña',
+                      onPressed: () => setState(() => _obscured = !_obscured),
+                      icon: Icon(
+                        obscure
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        size: AppSizes.iconMd,
+                        color: context.palette.textSecondary,
+                      ),
+                    )
+                  : widget.suffixIcon == null
+                  ? null
+                  : ExcludeSemantics(
+                      child: Icon(
+                        widget.suffixIcon,
+                        size: AppSizes.iconMd,
+                        color: context.palette.fieldDisabledText,
+                      ),
+                    ),
+            ),
           ),
-        )),
+        ),
       ],
     );
   }

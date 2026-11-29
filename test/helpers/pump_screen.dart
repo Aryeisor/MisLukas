@@ -28,7 +28,7 @@ Override authOverride(FakeAuthRepository? auth) => authRepositoryProvider
 
 /// Monta una pantalla con ProviderScope y el tema de MisLukas. Con
 /// [database], usa esa base y el reloj de las pruebas. Por defecto la usuaria
-/// de pruebas tiene sesión; [auth] lo reemplaza.
+/// de pruebas tiene sesión; [auth] lo reemplaza. Con [dark], en modo oscuro.
 Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
@@ -36,6 +36,7 @@ Future<void> pumpScreen(
   FakeAuthRepository? auth,
   TestSession? session,
   List<Override> overrides = const [],
+  bool dark = false,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -49,7 +50,7 @@ Future<void> pumpScreen(
       // timers pendientes.
       retry: (_, _) => null,
       child: MaterialApp(
-        theme: AppTheme.light,
+        theme: dark ? AppTheme.dark : AppTheme.light,
         locale: appLocale,
         supportedLocales: appSupportedLocales,
         localizationsDelegates: appLocalizationsDelegates,

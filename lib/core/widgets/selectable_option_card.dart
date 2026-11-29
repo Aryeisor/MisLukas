@@ -30,7 +30,9 @@ class SelectableOptionCard extends StatelessWidget {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.md),
       side: BorderSide(
-        color: selected ? AppColors.primary : AppColors.border,
+        color: selected
+            ? context.palette.primary
+            : context.palette.controlBorder,
         width: selected ? AppSizes.borderWidthSelected : AppSizes.borderWidth,
       ),
     );
@@ -39,7 +41,9 @@ class SelectableOptionCard extends StatelessWidget {
       selected: selected,
       inMutuallyExclusiveGroup: true,
       child: Material(
-        color: selected ? AppColors.primaryLight : AppColors.surface,
+        color: selected
+            ? context.palette.primaryLight
+            : context.palette.surface,
         shape: shape,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -54,14 +58,16 @@ class SelectableOptionCard extends StatelessWidget {
                   height: AppSizes.iconBox,
                   decoration: BoxDecoration(
                     color: selected
-                        ? AppColors.surface
-                        : AppColors.surfaceMuted,
+                        ? context.palette.surface
+                        : context.palette.surfaceMuted,
                     borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Icon(
                     icon,
                     size: AppSizes.iconMd,
-                    color: selected ? AppColors.primary : AppColors.textPrimary,
+                    color: selected
+                        ? context.palette.primary
+                        : context.palette.textPrimary,
                   ),
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -89,7 +95,9 @@ class SelectableOptionCard extends StatelessWidget {
                       ? Icons.radio_button_checked
                       : Icons.radio_button_unchecked,
                   size: AppSizes.iconMd,
-                  color: selected ? AppColors.primary : AppColors.disabled,
+                  color: selected
+                      ? context.palette.primary
+                      : context.palette.disabled,
                 ),
               ],
             ),

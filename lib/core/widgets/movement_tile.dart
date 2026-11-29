@@ -82,8 +82,8 @@ class MovementTile extends StatelessWidget {
                   style: textTheme.bodyLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: _isIncome
-                        ? AppColors.success
-                        : AppColors.textPrimary,
+                        ? context.palette.success
+                        : context.palette.textPrimary,
                   ),
                 ),
               ),
@@ -110,25 +110,25 @@ class _PendingSyncIcon extends StatelessWidget {
           dimension: AppSizes.iconMd,
           child: Stack(
             children: [
-              const Align(
+              Align(
                 alignment: Alignment.topLeft,
                 child: Icon(
                   Icons.cloud_outlined,
                   size: AppSizes.iconSm,
-                  color: AppColors.textSecondary,
+                  color: context.palette.textSecondary,
                 ),
               ),
               Align(
                 alignment: Alignment.bottomRight,
                 child: Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.surface,
+                  decoration: BoxDecoration(
+                    color: context.palette.surface,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.schedule,
                     size: AppSizes.iconXs,
-                    color: AppColors.textSecondary,
+                    color: context.palette.textSecondary,
                   ),
                 ),
               ),

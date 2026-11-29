@@ -80,8 +80,12 @@ class PasswordRequirements {
   final bool hasNumber;
   final bool hasSymbol;
 
-  int get metCount =>
-      [minLength, hasUppercase, hasNumber, hasSymbol].where((met) => met).length;
+  int get metCount => [
+    minLength,
+    hasUppercase,
+    hasNumber,
+    hasSymbol,
+  ].where((met) => met).length;
 
   bool get allMet => metCount == 4;
 }

@@ -28,9 +28,9 @@ class AppPasswordStrength extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final (label, color, progress) = switch (strength) {
-      PasswordStrength.weak => ('Débil', AppColors.error, 1 / 3),
-      PasswordStrength.medium => ('Media', AppColors.warning, 2 / 3),
-      PasswordStrength.strong => ('Fuerte', AppColors.success, 1.0),
+      PasswordStrength.weak => ('Débil', context.palette.error, 1 / 3),
+      PasswordStrength.medium => ('Media', context.palette.warning, 2 / 3),
+      PasswordStrength.strong => ('Fuerte', context.palette.success, 1.0),
     };
 
     return Column(
@@ -48,7 +48,7 @@ class AppPasswordStrength extends StatelessWidget {
                     value: progress,
                     minHeight: AppSizes.progressBarHeight,
                     color: color,
-                    backgroundColor: AppColors.border,
+                    backgroundColor: context.palette.border,
                   ),
                 ),
               ),
@@ -60,7 +60,7 @@ class AppPasswordStrength extends StatelessWidget {
               style: textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: strength == PasswordStrength.medium
-                    ? AppColors.warningText
+                    ? context.palette.warningText
                     : color,
               ),
             ),
@@ -79,8 +79,8 @@ class AppPasswordStrength extends StatelessWidget {
                         : Icons.radio_button_unchecked,
                     size: AppSizes.iconSm,
                     color: requirement.met
-                        ? AppColors.success
-                        : AppColors.textSecondary,
+                        ? context.palette.success
+                        : context.palette.textSecondary,
                     semanticLabel: requirement.met ? 'Cumplido' : 'Pendiente',
                   ),
                   const SizedBox(width: AppSpacing.sm),
@@ -89,8 +89,8 @@ class AppPasswordStrength extends StatelessWidget {
                       requirement.label,
                       style: textTheme.bodySmall?.copyWith(
                         color: requirement.met
-                            ? AppColors.success
-                            : AppColors.textSecondary,
+                            ? context.palette.success
+                            : context.palette.textSecondary,
                       ),
                     ),
                   ),
