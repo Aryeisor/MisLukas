@@ -108,57 +108,43 @@ Más contexto en [`docs/01-introduccion.md`](docs/01-introduccion.md) y [`docs/0
 
 ## Capturas de pantalla
 
-Capturas tomadas en un celular Android. Cada sección se puede desplegar.
+Capturas tomadas en un celular Android.
 
-<details open>
-<summary><b>Acceso</b></summary>
-
-| Pantalla | Modo claro | Modo oscuro |
-| --- | :---: | :---: |
-| Inicio de sesión | <img src="docs/img/inicio%20de%20sesion.jpeg" alt="Inicio de sesión, modo claro" width="250"> | <img src="docs/img/inicio%20de%20sesion_modo%20oscuro.jpeg" alt="Inicio de sesión, modo oscuro" width="250"> |
-
-Diálogo del sistema para desbloquear la app (foto del celular):
-
-<img src="docs/img/desbloqueo(huella,pin,rostro).jpeg" alt="Desbloqueo con huella, rostro o PIN" width="250">
-
-</details>
-
-<details open>
-<summary><b>Uso diario</b></summary>
+### Acceso
 
 | Pantalla | Modo claro | Modo oscuro |
-| --- | :---: | :---: |
-| Inicio | <img src="docs/img/inicio.jpeg" alt="Inicio, modo claro" width="250"> | <img src="docs/img/Inicio_modo_oscuro.jpeg" alt="Inicio, modo oscuro" width="250"> |
-| Nuevo movimiento | <img src="docs/img/nuevo%20gasto.jpeg" alt="Nuevo movimiento, modo claro" width="250"> | <img src="docs/img/nuevo%20gasto_modo%20oscuro.jpeg" alt="Nuevo movimiento, modo oscuro" width="250"> |
-| Presupuestos | <img src="docs/img/presupuesto_modo%20claro.jpeg" alt="Presupuestos, modo claro" width="250"> | <img src="docs/img/presupuesto_modo%20oscuro.jpeg" alt="Presupuestos, modo oscuro" width="250"> |
-| Reportes | <img src="docs/img/reportes.jpeg" alt="Reportes, modo claro" width="250"> | <img src="docs/img/reporte_modo%20oscuro.jpeg" alt="Reportes, modo oscuro" width="250"> |
-| Simulador | <img src="docs/img/simulador.jpeg" alt="Simulador, modo claro" width="250"> | <img src="docs/img/simulador_modo%20oscuro.jpeg" alt="Simulador, modo oscuro" width="250"> |
+| --- | --- | --- |
+| Inicio de sesión | [Ver captura](<docs/img/inicio%20de%20sesion.jpeg>) | [Ver captura](<docs/img/inicio%20de%20sesion_modo%20oscuro.jpeg>) |
 
-</details>
+Diálogo del sistema para desbloquear la app (foto del celular): [Ver captura](<docs/img/desbloqueo(huella,pin,rostro).jpeg>)
 
-<details>
-<summary><b>Perfil y cuenta</b></summary>
+### Uso diario
 
 | Pantalla | Modo claro | Modo oscuro |
-| --- | :---: | :---: |
-| Perfil: cuenta y seguridad | <img src="docs/img/perfil%201_modo%20claro.jpeg" alt="Perfil: cuenta y seguridad, modo claro" width="250"> | <img src="docs/img/perfil%201_modo%20oscuro.jpeg" alt="Perfil: cuenta y seguridad, modo oscuro" width="250"> |
-| Perfil: preferencias, apariencia y legal | <img src="docs/img/perfil%202_modo%20claro.jpeg" alt="Perfil: preferencias, apariencia y legal, modo claro" width="250"> | <img src="docs/img/perfil%202_modo%20oscuro.jpeg" alt="Perfil: preferencias, apariencia y legal, modo oscuro" width="250"> |
-| Cambiar nombre | <img src="docs/img/cambio%20nombre_modo%20claro.jpeg" alt="Cambiar nombre, modo claro" width="250"> | <img src="docs/img/cambio%20nombre_modo%20oscuro.jpeg" alt="Cambiar nombre, modo oscuro" width="250"> |
-| Cambiar contraseña | <img src="docs/img/cambio%20contrase%C3%B1a_modo%20claro.jpeg" alt="Cambiar contraseña, modo claro" width="250"> | <img src="docs/img/cambio%20de%20contrase%C3%B1a_modo%20oscuro.jpeg" alt="Cambiar contraseña, modo oscuro" width="250"> |
-| Cerrar sesión | <img src="docs/img/cerrar%20sesion_modo%20claro.jpeg" alt="Cerrar sesión, modo claro" width="250"> | <img src="docs/img/cerrar%20sesion_modo%20oscuro.jpeg" alt="Cerrar sesión, modo oscuro" width="250"> |
-| Eliminar cuenta | <img src="docs/img/eliminar%20cuenta_modo%20claro.jpeg" alt="Eliminar cuenta, modo claro" width="250"> | <img src="docs/img/eliminar%20cuenta_modo%20oscuro.jpeg" alt="Eliminar cuenta, modo oscuro" width="250"> |
+| --- | --- | --- |
+| Inicio | [Ver captura](<docs/img/inicio.jpeg>) | [Ver captura](<docs/img/Inicio_modo_oscuro.jpeg>) |
+| Nuevo movimiento | [Ver captura](<docs/img/nuevo%20gasto.jpeg>) | [Ver captura](<docs/img/nuevo%20gasto_modo%20oscuro.jpeg>) |
+| Presupuestos | [Ver captura](<docs/img/presupuesto_modo%20claro.jpeg>) | [Ver captura](<docs/img/presupuesto_modo%20oscuro.jpeg>) |
+| Reportes | [Ver captura](<docs/img/reportes.jpeg>) | [Ver captura](<docs/img/reporte_modo%20oscuro.jpeg>) |
+| Simulador | [Ver captura](<docs/img/simulador.jpeg>) | [Ver captura](<docs/img/simulador_modo%20oscuro.jpeg>) |
 
-</details>
-
-<details>
-<summary><b>Documentos legales</b></summary>
+### Perfil y cuenta
 
 | Pantalla | Modo claro | Modo oscuro |
-| --- | :---: | :---: |
-| Política de tratamiento de datos | <img src="docs/img/politica%20de%20datos_modo%20claro.jpeg" alt="Política de tratamiento de datos, modo claro" width="250"> | <img src="docs/img/politica%20de%20datos_modo%20oscuro.jpeg" alt="Política de tratamiento de datos, modo oscuro" width="250"> |
-| Términos de uso | <img src="docs/img/terminos%20de%20uso_modo%20claro.jpeg" alt="Términos de uso, modo claro" width="250"> | <img src="docs/img/terminos%20de%20uso_modo%20oscuro.jpeg" alt="Términos de uso, modo oscuro" width="250"> |
+| --- | --- | --- |
+| Perfil: cuenta y seguridad | [Ver captura](<docs/img/perfil%201_modo%20claro.jpeg>) | [Ver captura](<docs/img/perfil%201_modo%20oscuro.jpeg>) |
+| Perfil: preferencias, apariencia y legal | [Ver captura](<docs/img/perfil%202_modo%20claro.jpeg>) | [Ver captura](<docs/img/perfil%202_modo%20oscuro.jpeg>) |
+| Cambiar nombre | [Ver captura](<docs/img/cambio%20nombre_modo%20claro.jpeg>) | [Ver captura](<docs/img/cambio%20nombre_modo%20oscuro.jpeg>) |
+| Cambiar contraseña | [Ver captura](<docs/img/cambio%20contrase%C3%B1a_modo%20claro.jpeg>) | [Ver captura](<docs/img/cambio%20de%20contrase%C3%B1a_modo%20oscuro.jpeg>) |
+| Cerrar sesión | [Ver captura](<docs/img/cerrar%20sesion_modo%20claro.jpeg>) | [Ver captura](<docs/img/cerrar%20sesion_modo%20oscuro.jpeg>) |
+| Eliminar cuenta | [Ver captura](<docs/img/eliminar%20cuenta_modo%20claro.jpeg>) | [Ver captura](<docs/img/eliminar%20cuenta_modo%20oscuro.jpeg>) |
 
-</details>
+### Documentos legales
+
+| Pantalla | Modo claro | Modo oscuro |
+| --- | --- | --- |
+| Política de tratamiento de datos | [Ver captura](<docs/img/politica%20de%20datos_modo%20claro.jpeg>) | [Ver captura](<docs/img/politica%20de%20datos_modo%20oscuro.jpeg>) |
+| Términos de uso | [Ver captura](<docs/img/terminos%20de%20uso_modo%20claro.jpeg>) | [Ver captura](<docs/img/terminos%20de%20uso_modo%20oscuro.jpeg>) |
 
 Faltan, entre otras, las capturas de registro, recuperación de contraseña, bienvenida, cámara y "Confirma los datos", historial y notificaciones; la lista completa está en [`docs/09-pruebas.md`](docs/09-pruebas.md) §9.8.
 
