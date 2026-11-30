@@ -44,7 +44,10 @@ void main() {
   });
 
   test('Disponible del mes = ingresos − gastos', () async {
-    final summary = await container.read(watchMonthSummaryProvider).call().first;
+    final summary = await container
+        .read(watchMonthSummaryProvider)
+        .call()
+        .first;
     expect(summary.income, 4250000);
     expect(summary.expenses, 700000);
     expect(summary.available, 3550000);

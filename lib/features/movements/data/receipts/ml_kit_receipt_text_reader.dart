@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 
 import '../../domain/entities/recognized_receipt.dart';
@@ -13,6 +15,10 @@ class MlKitReceiptTextReader implements ReceiptTextReader {
 
   @override
   Future<RecognizedReceipt> read(String imagePath) async {
+    // La ruta no va en el mensaje: puede verse en el diagnóstico.
+    if (!File(imagePath).existsSync()) {
+      throw StateError('La imagen del recibo no existe');
+    }
     final recognizer = _recognizer ??= TextRecognizer(
       script: TextRecognitionScript.latin,
     );

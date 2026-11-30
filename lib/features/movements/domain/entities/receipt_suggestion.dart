@@ -26,7 +26,19 @@ class ReceiptSuggestion {
     this.merchant,
     this.category,
     this.totalBox,
+    this.diagnostic,
   });
+
+  /// Copia con el diagnóstico técnico del escaneo.
+  ReceiptSuggestion withDiagnostic(String diagnostic) => ReceiptSuggestion(
+    status: status,
+    date: date,
+    total: total,
+    merchant: merchant,
+    category: category,
+    totalBox: totalBox,
+    diagnostic: diagnostic,
+  );
 
   /// Lectura sin resultado: sin total, comercio ni categoría, con fecha [today].
   const ReceiptSuggestion.empty(DateTime today)
@@ -45,6 +57,9 @@ class ReceiptSuggestion {
 
   /// Categoría sugerida por el comercio o por palabras del recibo (RF-16).
   final DefaultCategory? category;
+
+  /// Diagnóstico técnico, solo con `OCR_DIAG`. Nunca lleva texto del recibo.
+  final String? diagnostic;
 
   /// Zona de la imagen donde está el total ("Área detectada").
   final ReceiptBox? totalBox;
