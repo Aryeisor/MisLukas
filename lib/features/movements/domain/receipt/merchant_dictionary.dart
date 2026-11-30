@@ -156,3 +156,44 @@ DefaultCategory? categoryFromKeywords(String normalizedText) {
   }
   return null;
 }
+
+/// Billeteras y bancos de un comprobante sin comercio conocido.
+final List<(RegExp, String)> _paymentSources = [
+  (RegExp(r'\bNEQUI\b'), 'Nequi'),
+  (RegExp(r'\bDAVIPLATA\b'), 'Daviplata'),
+  (RegExp(r'\bBANCOLOMBIA\b'), 'Bancolombia'),
+  (RegExp(r'\bDAVIVIENDA\b'), 'Davivienda'),
+  (RegExp(r'\bBBVA\b'), 'BBVA'),
+  (RegExp(r'\b(?:NUBANK|NU COLOMBIA|NU FINANCIERA|CUENTA NU)\b'), 'Nu'),
+  (RegExp(r'\bLULO\b'), 'Lulo'),
+  (RegExp(r'\bTRANSFIYA\b'), 'Transfiya'),
+  (RegExp(r'\bPSE\b'), 'PSE'),
+];
+
+final RegExp _transferWords = RegExp(
+  r'\b(?:COMPROBANTE|TRANSFERENCIA|TRANSFERISTE|TRANSFIYA|ENVIO|ENVIADO|'
+  r'ENVIASTE|PAGO REALIZADO|PAGO EXITOSO|PAGASTE|TRANSACCION)\b',
+);
+
+/// Un tiquete de tienda o de datáfono puede nombrar un banco, pero el comercio
+/// es otro.
+final RegExp _storeReceipt = RegExp(
+  r'\b(?:NIT|REDEBAN|CREDIBANCO|DATAFONO|FACTURA)\b',
+);
+
+/// La billetera o el banco de un comprobante de pago o transferencia (el
+/// primero que se nombra), o null. Nequi y Daviplata no necesitan más señas.
+String? findPaymentSource(String normalizedText) {
+  if (_storeReceipt.hasMatch(normalizedText)) return null;
+  final isTransfer = _transferWords.hasMatch(normalizedText);
+  String? name;
+  var position = normalizedText.length;
+  for (final (pattern, source) in _paymentSources) {
+    final match = pattern.firstMatch(normalizedText);
+    if (match == null || match.start >= position) continue;
+    if (!isTransfer && source != 'Nequi' && source != 'Daviplata') continue;
+    name = source;
+    position = match.start;
+  }
+  return name;
+}

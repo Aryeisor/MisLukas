@@ -1,4 +1,5 @@
 import '../../../../core/utils/clock.dart';
+import '../../../budgets/domain/entities/default_categories.dart';
 import '../entities/receipt_suggestion.dart';
 import '../entities/recognized_receipt.dart';
 import '../movement_text.dart';
@@ -33,19 +34,27 @@ class ReceiptParser {
     final rows = buildReceiptRows(receipt.lines);
     if (rows.isEmpty) return ReceiptSuggestion.empty(day);
 
-    final total = _findTotal(rows);
+    final found = _findTotal(rows);
+    final total = found ?? _largestMoneyAmount(rows);
     final known = _findKnownMerchant(rows);
+    final allText = rows.map((row) => row.normalized).join(' ');
+    final source = known == null ? findPaymentSource(allText) : null;
     return ReceiptSuggestion(
-      status: total != null
+      // Un valor sin palabra clave lo debe confirmar el usuario.
+      status: found != null
           ? ReceiptScanStatus.complete
           : ReceiptScanStatus.partial,
       total: total?.value,
       totalBox: total?.box,
-      merchant: sanitizeDetectedText(known?.name ?? _findMerchantName(rows)),
+      merchant: sanitizeDetectedText(
+        known?.name ?? source ?? _findMerchantName(rows),
+      ),
       date: _findDate(rows, today: day),
       category:
           known?.category ??
-          categoryFromKeywords(rows.map((row) => row.normalized).join(' ')),
+          (source != null
+              ? DefaultCategory.otros
+              : categoryFromKeywords(allText)),
     );
   }
 
@@ -60,7 +69,9 @@ class ReceiptParser {
       // ni aporta su monto.
       for (var j = 0; j < row.lines.length; j++) {
         final line = row.lines[j];
-        final priority = totalPriority(line.normalized);
+        final priority =
+            totalPriority(line.normalized) ??
+            (_isBareValue(line.normalized) ? _bareValuePriority : null);
         if (priority == null) continue;
 
         final found =
@@ -73,6 +84,27 @@ class ReceiptParser {
         // total final va al pie, después de subtotales e impuestos.
         if (best == null || priority <= best.priority) {
           best = _Total(priority, found.value, found.box);
+        }
+      }
+    }
+    return best;
+  }
+
+  /// Respaldo sin palabra clave: el mayor monto con "$" que no sea de una
+  /// línea excluida (saldo, cuota, propina) ni esté debajo de su etiqueta.
+  _Total? _largestMoneyAmount(List<ReceiptRow> rows) {
+    _Total? best;
+    var excludedLabel = false;
+    for (final row in rows) {
+      for (final line in row.lines) {
+        final excluded = isExcludedAmountLine(line.normalized);
+        final skip = excluded || (excludedLabel && isAmountOnly(line));
+        excludedLabel = excluded && extractAmounts(line.text).isEmpty;
+        if (skip) continue;
+        for (final value in extractMoneyAmounts(line.text)) {
+          if (best == null || value > best.value) {
+            best = _Total(_bareValuePriority, value, line.box);
+          }
         }
       }
     }
@@ -331,39 +363,69 @@ int? parseAmount(String raw) {
 /// La línea solo tiene un monto (el valor de la palabra clave).
 bool isAmountOnly(ReceiptLine line) {
   if (extractAmounts(line.text).isEmpty) return false;
-  return !RegExp(r'[A-Z]{2,}').hasMatch(line.normalized);
+  return !_words.hasMatch(line.normalized.replaceAll(_currency, ' '));
 }
+
+final RegExp _words = RegExp(r'[A-Z]{2,}');
+final RegExp _currency = RegExp(r'\bCOP\b');
+final RegExp _startsWithDigit = RegExp(r'^\s?[\dOo]');
+
+/// Montos de [text] precedidos por "$".
+List<int> extractMoneyAmounts(String text) => [
+  for (final part in text.split(r'$').skip(1))
+    if (_startsWithDigit.hasMatch(part)) ...extractAmounts('\$$part').take(1),
+];
 
 // ------------------------------------------------------------------ Total
 
-/// Palabras clave del total, de la más fuerte a la más débil. "VALOR" y
-/// "SALDO" solos no son palabras clave: acompañan a casi cualquier fila de
-/// una factura de servicios.
+/// Palabras clave del total, de la más fuerte a la más débil. "SALDO" solo no
+/// es una palabra clave, y "VALOR" solo tiene su propia regla
+/// ([_bareValue]): acompañan a casi cualquier fila de una factura.
 final List<RegExp> _totalKeywords = [
   // Lo que se paga o ya se pagó.
   RegExp(
     r'\b(?:TOTAL A PAGAR|VALOR A PAGAR|TOTAL PAGAR|NETO A PAGAR|GRAN TOTAL|'
     r'TOTAL CON PROPINA|TOTAL GENERAL|VALOR PAGADO|TOTAL PAGADO|SALDO PAGADO|'
-    r'MONTO PAGADO|VALOR DEL PAGO|VALOR PAGO|PAGO TOTAL|TOTAL A CANCELAR|'
-    r'VALOR A CANCELAR|PAGUE ESTE VALOR|TOTAL PAGO OPORTUNO|PAGO OPORTUNO)\b',
+    r'MONTO PAGADO|VALOR DEL PAGO|VALOR PAGO|PAGO TOTAL|TOTAL PAGO|'
+    r'TOTAL A CANCELAR|VALOR A CANCELAR|PAGUE ESTE VALOR|TOTAL PAGO OPORTUNO|'
+    r'PAGO OPORTUNO)\b',
   ),
+  // Totales de una factura, y transferencias, envíos y recargas.
   RegExp(
     r'\b(?:VALOR TOTAL|TOTAL FACTURA|TOTAL FACTURADO|VALOR FACTURA|'
-    r'TOTAL VENTA|TOTAL COMPRA|IMPORTE TOTAL|MONTO TOTAL|IMPORTE|MONTO)\b',
+    r'TOTAL VENTA|TOTAL COMPRA|IMPORTE TOTAL|MONTO TOTAL|'
+    r'VALOR (?:DE (?:LA )?)?(?:VENTA|TRANSFERENCIA|TRANSACCION|RECARGA)|'
+    r'VALOR (?:DEL )?(?:ENVIO|ABONO)|'
+    r'VALOR (?:ENVIADO|TRANSFERIDO|RETIRADO|CONSIGNADO|RECARGADO|DEPOSITADO|'
+    r'RECIBIDO|COBRADO)|MONTO (?:ENVIADO|TRANSFERIDO|DE LA TRANSACCION)|'
+    r'IMPORTE|MONTO|CUANTO)\b',
   ),
   RegExp(r'\b(?:TOTAL|NETO)\b'),
 ];
+
+/// Prioridad de "VALOR" solo y del respaldo sin palabra clave.
+const int _bareValuePriority = 3;
+
+/// La línea dice solo "VALOR" o "VALOR:", con o sin un monto con "$". Con un
+/// monto sin "$" ("VALOR 12.000") suele ser una columna de productos.
+final RegExp _bareValue = RegExp(r'^VALOR ?(?:: ?)?(?:\$[\d .,O]*)?$');
+
+bool _isBareValue(String normalized) =>
+    _bareValue.hasMatch(normalized.replaceAll(_zeroAsLetter, 'O'));
 
 /// Nunca es el total final.
 final RegExp _subtotal = RegExp(r'\bSUB ?-?TOTAL(?:ES)?\b');
 
 /// Valores que acompañan a "TOTAL" pero no son lo que se pagó: impuestos,
-/// propina, descuentos, pago en efectivo, cambio y conteos de productos. No
-/// aplica a las palabras clave más fuertes ("TOTAL CON PROPINA").
+/// propina, descuentos, pago en efectivo, cambio, conteos de productos y datos
+/// de la transacción. No aplica a las palabras clave más fuertes ("TOTAL CON
+/// PROPINA").
 final RegExp _totalExclusions = RegExp(
   r'\b(?:IVA|IMPUESTOS?|INC|IMPOCONSUMO|BASE|PROPINAS?|SERVICIO|DESCUENTOS?|'
   r'DCTOS?|AHORRO|EFECTIVO|RECIBIDO|CAMBIO|VUELTOS?|ITEMS?|ARTICULOS|'
-  r'UNIDADES|PUNTOS|PESO|REDONDEO|DONACION)\b',
+  r'UNIDADES|PUNTOS|PESO|REDONDEO|DONACION|COMISION(?:ES)?|COSTO|4 ?X ?1000|'
+  r'GMF|DISPONIBLE|LIMITE|CUPO|REFERENCIA|APROBACION|CUENTA|LLAVE|CELULAR|'
+  r'NIT|TELEFONO)\b',
 );
 
 /// Valores de una factura de servicios o de un crédito que nunca son lo que
@@ -372,8 +434,7 @@ final RegExp _totalExclusions = RegExp(
 /// ("VALOR A PAGAR CON RECARGO").
 final RegExp _billExclusions = RegExp(
   r'\b(?:VALOR (?:DEL? )?(?:UNITARIO|KWH|CONSUMO|IVA)|SUBSIDIOS?|'
-  r'CONTRIBUCION(?:ES)?|MORA|RECARGOS?|SALDO (?:ANTERIOR|PENDIENTE|A FAVOR)|'
-  r'PAGO MINIMO|CUOTAS?|ABONOS?)\b',
+  r'CONTRIBUCION(?:ES)?|MORA|RECARGOS?|SALDO|PAGO MINIMO|CUOTAS?|ABONOS?)\b',
 );
 
 /// Un cero pegado a una letra es una O mal leída ("VAL0R PAGAD0").
@@ -383,13 +444,26 @@ final RegExp _zeroAsLetter = RegExp(r'(?<=[A-Z])0|0(?=[A-Z])');
 int? totalPriority(String normalized) {
   final text = normalized.replaceAll(_zeroAsLetter, 'O');
   if (_subtotal.hasMatch(text)) return null;
-  if (_billExclusions.hasMatch(text)) return null;
   for (var i = 0; i < _totalKeywords.length; i++) {
-    if (!_totalKeywords[i].hasMatch(text)) continue;
-    if (i > 0 && _totalExclusions.hasMatch(text)) return null;
+    final keyword = _totalKeywords[i];
+    if (!keyword.hasMatch(text)) continue;
+    // Las exclusiones se buscan fuera de la frase: "VALOR DEL ABONO" y "VALOR
+    // RECIBIDO" son el valor; "TOTAL ABONO" y "EFECTIVO RECIBIDO", no.
+    final rest = text.replaceAll(keyword, ' ');
+    if (_billExclusions.hasMatch(rest)) return null;
+    if (i > 0 && _totalExclusions.hasMatch(rest)) return null;
     return i;
   }
   return null;
+}
+
+/// La línea habla de un valor que no es lo pagado: el respaldo sin palabra
+/// clave no toma su monto.
+bool isExcludedAmountLine(String normalized) {
+  final text = normalized.replaceAll(_zeroAsLetter, 'O');
+  return _subtotal.hasMatch(text) ||
+      _billExclusions.hasMatch(text) ||
+      _totalExclusions.hasMatch(text);
 }
 
 // --------------------------------------------------------------- Comercio

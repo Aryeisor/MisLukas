@@ -30,7 +30,10 @@ void main() {
   });
 
   test('usa la categoría Ingreso, tipo ingreso, origen manual y hoy', () async {
-    final income = await registerIncome(amount: 3800000, description: 'Salario');
+    final income = await registerIncome(
+      amount: 3800000,
+      description: 'Salario',
+    );
 
     expect(income.categoryId, DefaultCategory.ingreso.id);
     expect(income.type, MovementType.income);

@@ -42,6 +42,26 @@ void main() {
       expect(result.date, DateTime(2026, 9, 22));
     });
 
+    test('diagnóstico: solo si se activa y sin texto del recibo', () async {
+      Future<String?> diagnostic(FakeReceiptTextReader reader, bool on) async =>
+          (await ScanReceipt(
+            reader: reader,
+            clock: testClock,
+            diagnostics: on,
+          ).call('tmp/r1.jpg')).diagnostic;
+      final reader = FakeReceiptTextReader(text: 'SECRETO\nTOTAL 1.000');
+
+      expect(await diagnostic(reader, false), isNull);
+      expect(
+        await diagnostic(reader, true),
+        'OCR: líneas 2 · filas 2 · total sí',
+      );
+      expect(
+        await diagnostic(FakeReceiptTextReader(fails: true), true),
+        startsWith('OCR: error al leer '),
+      );
+    });
+
     test('una fecha futura en el recibo se reemplaza por hoy', () async {
       final result = await ScanReceipt(
         reader: FakeReceiptTextReader(

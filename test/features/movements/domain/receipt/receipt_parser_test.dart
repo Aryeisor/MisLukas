@@ -496,6 +496,187 @@ SALDO ANTERIOR \$ 210.000
     });
   });
 
+  group('Comprobantes y respaldo', () {
+    void check(String text, int total, {String? source}) {
+      final result = parse(text);
+      expect(result.status, ReceiptScanStatus.complete);
+      expect(result.total, total);
+      if (source != null) {
+        expect(result.merchant, source);
+        expect(result.category, DefaultCategory.otros);
+      }
+    }
+
+    test('Nequi envío: valor en la fila siguiente y sin el disponible', () {
+      check(
+        r'''
+Envio Realizado
+Para
+CARLOS PEREZ
+Numero Nequi
+300 123 4567
+Valor de venta
+$ 23.570,00
+Referencia M1234567
+Disponible
+$ 540.000,00
+''',
+        23570,
+        source: 'Nequi',
+      );
+    });
+
+    test('Nequi envío: valor en la misma fila', () {
+      check(r'Valor de venta $ 23.570,00', 23570);
+    });
+
+    test('Nequi pago QR', () {
+      check(
+        r'''
+Pago realizado
+Escaneaste un QR
+TIENDA DONA ROSA
+¿Cuanto?
+$ 12.000,00
+Nequi
+Costo de la transaccion $ 0
+''',
+        12000,
+        source: 'Nequi',
+      );
+    });
+
+    test('Daviplata', () {
+      check(
+        r'''
+DaviPlata
+Transaccion exitosa
+VALOR ENVIADO: $ 50.000
+Comision $ 0
+''',
+        50000,
+        source: 'Daviplata',
+      );
+    });
+
+    test('Bancolombia transferencia con ruido', () {
+      check(
+        r'''
+Bancolombia
+Comprobante No. 0000012345
+Transferencia exitosa
+VAL0R DE LA TRANSFERENCIA
+$ 150.000,00
+Cuenta destino *1234
+''',
+        150000,
+        source: 'Bancolombia',
+      );
+    });
+
+    test('Davivienda: "Valor" solo con el monto abajo', () {
+      check(
+        r'''
+Davivienda
+Transferencia
+Valor
+$ 80.000
+Saldo disponible
+$ 900.000
+''',
+        80000,
+        source: 'Davivienda',
+      );
+    });
+
+    test('BBVA: monto de la transacción', () {
+      check(
+        r'''
+BBVA
+Comprobante de la operacion
+Monto de la transaccion: $ 42.300
+4x1000 $ 169
+''',
+        42300,
+        source: 'BBVA',
+      );
+    });
+
+    test('Nu: valor transferido', () {
+      check(
+        r'''
+Nu Colombia
+Envio exitoso
+Valor transferido   $ 35.000
+''',
+        35000,
+        source: 'Nu',
+      );
+    });
+
+    test('PSE: gana el que se nombra primero', () {
+      check(
+        r'''
+PSE
+Comprobante de pago
+Banco: Bancolombia
+Valor de la transaccion
+$ 99.900
+''',
+        99900,
+        source: 'PSE',
+      );
+    });
+
+    test('servicios: TOTAL A PAGAR de 353 y de 45.300', () {
+      check(r'TOTAL A PAGAR: $353', 353);
+      check('RECIBO DE AGUA\nTOTAL A PAGAR\n\$ 45.300', 45300);
+    });
+
+    test('supermercado: subtotal, IVA, total y propina sugerida', () {
+      check(r'''
+SUPERMERCADO EL SOL
+SUBTOTAL $ 40.000
+IVA $ 7.600
+TOTAL $ 47.600
+PROPINA SUGERIDA $ 60.000
+''', 47600);
+    });
+
+    test('datáfono: el banco no reemplaza al comercio', () {
+      final result = parse(r'''
+REDEBAN MULTICOLOR
+PIZZERIA NAPOLI
+BANCOLOMBIA
+COMPRA
+APROBACION 123456
+TOTAL  $ 38.000
+''');
+      expect(result.total, 38000);
+      expect(result.merchant, isNot('Bancolombia'));
+      expect(result.category, DefaultCategory.restaurantes);
+    });
+
+    test('valor del abono y valor recibido no se excluyen', () {
+      check(r'Valor del abono $ 10.000', 10000);
+      check(r'Valor recibido: $ 20.000', 20000);
+    });
+
+    test('sin palabra clave: el mayor con signo de pesos, como parcial', () {
+      final result = parse(r'''
+Nequi
+Para JUAN
+$ 8.000
+$ 23.570
+Disponible
+$ 900.000
+Saldo $ 700.000
+''');
+      expect(result.status, ReceiptScanStatus.partial);
+      expect(result.total, 23570);
+    });
+  });
+
   group('Fechas', () {
     DateTime dateOf(String line) => parse('TIENDA\n$line\nTOTAL 1.000').date;
 

@@ -154,7 +154,17 @@ class ConfirmMovementScreen extends ConsumerWidget {
               header,
               const SizedBox(height: AppSpacing.xl),
               if (receipt != null && suggestion != null) ...[
-                _ScanBanner(status: suggestion.status),
+                _ScanBanner(
+                  status: suggestion.status,
+                  hasTotal: suggestion.total != null,
+                ),
+                if (suggestion.diagnostic case final diagnostic?) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    diagnostic,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.lg),
                 ReceiptPhoto(
                   localPath: receipt.localPath,
@@ -299,9 +309,12 @@ class _Header extends StatelessWidget {
 /// total, amarillo si se leyó el recibo pero no el total y rojo si no se pudo
 /// leer. En los dos últimos, el usuario escribe el valor (RF-18).
 class _ScanBanner extends StatelessWidget {
-  const _ScanBanner({required this.status});
+  const _ScanBanner({required this.status, required this.hasTotal});
 
   final ReceiptScanStatus status;
+
+  /// En una lectura parcial: hay un valor propuesto sin palabra clave.
+  final bool hasTotal;
 
   @override
   Widget build(BuildContext context) {
@@ -310,6 +323,11 @@ class _ScanBanner extends StatelessWidget {
         variant: AppBannerVariant.success,
         title: 'Recibo leído correctamente',
         description: 'Revisa y ajusta si necesitas.',
+      ),
+      ReceiptScanStatus.partial when hasTotal => const AppBanner(
+        variant: AppBannerVariant.warning,
+        title: 'Confirma el valor',
+        description: 'Propusimos el monto más alto del recibo.',
       ),
       ReceiptScanStatus.partial => const AppBanner(
         variant: AppBannerVariant.warning,
